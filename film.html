@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Daftar Film – NontonXXI</title>
+  <meta name="description" content="Daftar film yang sedang tayang dan akan tayang di bioskop NontonXXI.">
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/bootstrap-icons.min.css?v=2" rel="stylesheet">
+  <link href="/css/style.css?v=7" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    .film-wrap { max-width: 1152px; }
+    .film-tab { padding: .42rem 1.05rem; border: 1px solid #3a3a3a; border-radius: .5rem; background: #141414;
+      color: #e6e6e6; font-size: .85rem; font-weight: 600; cursor: pointer; transition: background .15s, color .15s, border-color .15s; }
+    .film-tab:hover { border-color: var(--gold); color: var(--gold); }
+    .film-tab.active { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+    .film-search { position: relative; min-width: 210px; }
+    .film-search .bi { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: #888; }
+    .film-search input { padding-left: 2.3rem; background: #141414; border-color: #3a3a3a; }
+    .film-search input:focus, .film-select:focus { background: #181818; border-color: var(--gold); box-shadow: none; }
+    .film-select { background-color: #141414; border-color: #3a3a3a; width: auto; min-width: 145px; }
+    .film-card { display: flex; flex-direction: column; height: 100%; border: 1px solid #242424; border-radius: .9rem;
+      background: #141414; overflow: hidden; transition: border-color .18s, transform .18s; }
+    .film-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+    .film-poster { position: relative; aspect-ratio: 2 / 3; background: #1c1c1c; overflow: hidden; display: block; }
+    .film-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .film-badge { position: absolute; top: .55rem; left: .55rem; padding: .15rem .5rem; border-radius: .35rem;
+      background: rgba(13, 13, 13, .85); border: 1px solid rgba(207, 161, 28, .65); color: var(--gold); font-size: .7rem; font-weight: 700; }
+    .film-rating { position: absolute; top: .55rem; right: .55rem; display: inline-flex; align-items: center; gap: .25rem;
+      padding: .15rem .45rem; border-radius: .35rem; background: rgba(13, 13, 13, .85); border: 1px solid rgba(207, 161, 28, .65);
+      color: var(--gold); font-size: .72rem; font-weight: 700; }
+    .film-body { display: flex; flex-direction: column; flex: 1; padding: .85rem; gap: .3rem; }
+    .film-title { font-size: .95rem; font-weight: 700; color: #fff; margin: 0;
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .film-list-card { display: flex; gap: 1rem; align-items: flex-start; padding: .9rem; border: 1px solid #242424;
+      border-radius: .9rem; background: #141414; transition: border-color .18s; }
+    .film-list-card:hover { border-color: var(--gold); }
+    .film-list-poster { width: 92px; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .55rem; flex-shrink: 0; }
+    .film-synopsis { color: #a9aab0; font-size: .84rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .view-btn { padding: .3rem .6rem; border: 1px solid #3a3a3a; background: #141414; color: #ccc; border-radius: .45rem; cursor: pointer; }
+    .view-btn.active { background: var(--gold); border-color: var(--gold); color: var(--ink); }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="container film-wrap py-2 d-flex justify-content-between align-items-center gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <a class="logo-nonton" href="/home.html"><span class="script">Nonton</span>XXI</a>
+        <div class="nav-loc"></div>
+      </div>
+      <div class="nav-user"></div>
+    </div>
+  </nav>
+
+  <main class="container film-wrap py-4 pb-5">
+    <nav aria-label="breadcrumb" class="mb-2">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="/home.html">Beranda</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Film</li>
+      </ol>
+    </nav>
+    <h1 class="h3 fw-bold mb-4" style="font-family:var(--font-heading)">Film</h1>
+
+    <!-- Bilah filter: tab status di kiri, pencarian & filter genre di kanan -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter status film">
+        <button type="button" class="film-tab active" data-tab="now_playing">Lagi Tayang</button>
+        <button type="button" class="film-tab" data-tab="coming_soon">Akan Tayang</button>
+        <button type="button" class="film-tab" data-tab="all">Semua</button>
+      </div>
+      <div class="d-flex flex-wrap align-items-center gap-2 flex-grow-1 flex-md-grow-0">
+        <div class="film-search flex-grow-1 flex-md-grow-0">
+          <i class="bi bi-search"></i>
+          <input id="f-q" type="search" class="form-control form-control-sm rounded-pill" placeholder="Cari judul film...">
+        </div>
+        <select id="f-genre" class="form-select form-select-sm rounded-pill film-select" aria-label="Filter genre">
+          <option value="">Semua Genre</option>
+        </select>
+        <select id="f-sort" class="form-select form-select-sm rounded-pill film-select" aria-label="Urutkan film">
+          <option value="newest">Terbaru</option>
+          <option value="az">Abjad A–Z</option>
+          <option value="za">Abjad Z–A</option>
+        </select>
+        <div class="d-flex gap-1" role="group" aria-label="Mode tampilan">
+          <button type="button" id="v-grid" class="view-btn active" title="Tampilan Grid" aria-label="Tampilan Grid"><i class="bi bi-grid-fill"></i></button>
+          <button type="button" id="v-list" class="view-btn" title="Tampilan List" aria-label="Tampilan List"><i class="bi bi-list-ul"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="film-count" class="small text-body-secondary mb-3"></div>
+    <div id="film-grid" class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4"></div>
+  </main>
+
+  <script src="/js/user.js?v=6"></script>
+  <script>
+    (() => {
+      const { esc } = XXIUser;
+      const dur = (m) => `${Math.floor(m / 60)}j ${m % 60}m`;
+      const fmtDate = (d) => new Date(d + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+
+      const sp = new URLSearchParams(location.search);
+      let tab = ["now_playing", "coming_soon", "all"].includes(sp.get("tab")) ? sp.get("tab") : "now_playing";
+      const qIn = document.getElementById("f-q");
+      const genreSel = document.getElementById("f-genre");
+      const sortSel = document.getElementById("f-sort");
+      const btnGrid = document.getElementById("v-grid");
+      const btnList = document.getElementById("v-list");
+      const grid = document.getElementById("film-grid");
+      const countEl = document.getElementById("film-count");
+      if (sp.get("q")) { qIn.value = sp.get("q"); tab = "all"; }
+
+      let films = [], view = "grid";
+
+      function syncTabs() {
+        document.querySelectorAll(".film-tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+      }
+
+      const cardGrid = (f) => `
+        <div class="col">
+          <article class="film-card">
+            <a href="film-detail.php?id=${Number(f.id)}" class="film-poster">
+              <img src="${esc(f.poster)}" alt="${esc(f.title)}" loading="lazy">
+              <span class="film-badge">${esc(f.age_rating)} · ${esc(f.format)}</span>
+              ${Number(f.review_count) > 0 ? `<span class="film-rating"><i class="bi bi-star-fill"></i>${Number(f.avg_rating).toFixed(1)}</span>` : ""}
+            </a>
+            <div class="film-body">
+              <a href="film-detail.php?id=${Number(f.id)}" class="text-decoration-none"><h2 class="film-title">${esc(f.title)}</h2></a>
+              <div class="small text-body-secondary">${esc(f.genre)} · ${dur(Number(f.duration || 0))}</div>
+              ${f.status === "coming_soon" && f.release_date ? `<div class="small" style="color:var(--gold)">Tayang ${esc(fmtDate(f.release_date))}</div>` : ""}
+              <div class="mt-auto pt-2">
+                ${f.status === "now_playing"
+                  ? `<a href="ticket.php?film_id=${Number(f.id)}" class="btn btn-warning btn-sm rounded-pill w-100 fw-semibold">Beli Tiket</a>`
+                  : Number(f.upcoming_schedules) > 0
+                    ? `<a href="ticket.php?film_id=${Number(f.id)}" class="btn btn-warning btn-sm rounded-pill w-100 fw-semibold">Pre-Sale Tiket</a>`
+                    : `<a href="film-detail.php?id=${Number(f.id)}" class="btn btn-outline-warning btn-sm rounded-pill w-100">Lihat Detail</a>`}
+              </div>
+            </div>
+          </article>
+        </div>`;
+
+      const cardList = (f) => `
+        <div class="col-12">
+          <article class="film-list-card">
+            <a href="film-detail.php?id=${Number(f.id)}">
+              <img src="${esc(f.poster)}" alt="${esc(f.title)}" class="film-list-poster" loading="lazy">
+            </a>
+            <div class="flex-grow-1 min-w-0">
+              <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                <div>
+                  <a href="film-detail.php?id=${Number(f.id)}" class="text-decoration-none"><h2 class="h6 fw-bold text-white mb-1">${esc(f.title)}</h2></a>
+                  <div class="d-flex flex-wrap gap-1 mb-2">
+                    <span class="badge text-bg-warning">${esc(f.age_rating)}</span>
+                    <span class="badge text-bg-secondary">${esc(f.format)}</span>
+                    <span class="badge text-bg-dark border border-secondary">${dur(Number(f.duration || 0))}</span>
+                    ${Number(f.review_count) > 0 ? `<span class="badge text-bg-dark border border-warning text-warning"><i class="bi bi-star-fill me-1"></i>${Number(f.avg_rating).toFixed(1)}</span>` : ""}
+                    <span class="small text-body-secondary ms-1">${esc(f.genre)}</span>
+                  </div>
+                </div>
+                ${f.status === "now_playing"
+                  ? `<a href="ticket.php?film_id=${Number(f.id)}" class="btn btn-warning btn-sm rounded-pill px-3 fw-semibold">Beli Tiket</a>`
+                  : Number(f.upcoming_schedules) > 0
+                    ? `<a href="ticket.php?film_id=${Number(f.id)}" class="btn btn-warning btn-sm rounded-pill px-3 fw-semibold">Pre-Sale Tiket</a>`
+                    : `<a href="film-detail.php?id=${Number(f.id)}" class="btn btn-outline-warning btn-sm rounded-pill px-3">Lihat Detail</a>`}
+              </div>
+              ${f.status === "coming_soon" && f.release_date ? `<div class="small mb-1" style="color:var(--gold)">Tayang ${esc(fmtDate(f.release_date))}</div>` : ""}
+              ${f.synopsis ? `<p class="film-synopsis mb-0">${esc(f.synopsis)}</p>` : ""}
+            </div>
+          </article>
+        </div>`;
+
+      function render() {
+        const q = qIn.value.trim().toLowerCase();
+        const g = genreSel.value.toLowerCase();
+        const sort = sortSel.value;
+        const rows = films.filter((f) =>
+          (tab === "all" || f.status === tab) &&
+          (!q || `${f.title} ${f.genre}`.toLowerCase().includes(q)) &&
+          (!g || String(f.genre || "").toLowerCase().includes(g))
+        );
+        rows.sort((a, b) => {
+          if (sort === "az") return String(a.title).localeCompare(String(b.title), "id", { sensitivity: "base" });
+          if (sort === "za") return String(b.title).localeCompare(String(a.title), "id", { sensitivity: "base" });
+          return new Date(b.release_date || 0) - new Date(a.release_date || 0);
+        });
+        grid.className = view === "grid" ? "row row-cols-2 row-cols-md-3 row-cols-lg-4 g-3 g-md-4" : "row g-3";
+        countEl.textContent = `Menampilkan ${rows.length} film`;
+        grid.innerHTML = rows.length
+          ? rows.map(view === "grid" ? cardGrid : cardList).join("")
+          : `<div class="col-12"><p class="text-center text-body-secondary my-5">Tidak ada film yang cocok dengan filter saat ini.</p></div>`;
+      }
+
+      document.querySelectorAll(".film-tab").forEach((b) => {
+        b.onclick = () => { tab = b.dataset.tab; syncTabs(); render(); };
+      });
+      qIn.addEventListener("input", render);
+      genreSel.addEventListener("change", render);
+      sortSel.addEventListener("change", render);
+      btnGrid.onclick = () => { view = "grid"; btnGrid.classList.add("active"); btnList.classList.remove("active"); render(); };
+      btnList.onclick = () => { view = "list"; btnList.classList.add("active"); btnGrid.classList.remove("active"); render(); };
+
+      syncTabs();
+      fetch("/api/films.php", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((data) => {
+          films = Array.isArray(data) ? data : [];
+          const genres = [...new Set(films.flatMap((f) => String(f.genre || "").split(/[,/]/).map((x) => x.trim()).filter(Boolean)))].sort();
+          genreSel.innerHTML = `<option value="">Semua Genre</option>` + genres.map((g) => `<option value="${esc(g)}">${esc(g)}</option>`).join("");
+          render();
+        })
+        .catch(() => { grid.innerHTML = `<div class="col-12"><p class="text-danger text-center my-5">Gagal memuat daftar film.</p></div>`; });
+    })();
+  </script>
+</body>
+</html>

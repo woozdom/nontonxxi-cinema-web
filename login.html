@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk – NontonXXI</title>
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/bootstrap-icons.min.css?v=2" rel="stylesheet">
+  <link href="/css/style.css?v=7" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    .login-wrap { position: relative; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; overflow: hidden; }
+    .login-bg { position: fixed; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; filter: brightness(.42) saturate(.85); }
+    .login-vignette { position: fixed; inset: 0; z-index: -1;
+      background: radial-gradient(circle at center, rgba(13, 13, 13, .45), rgba(13, 13, 13, .88) 75%); }
+    .login-card { width: min(420px, 100%); padding: 2rem 1.75rem; border: 1px solid rgba(207, 161, 28, .65);
+      border-radius: 1.25rem; background: rgba(16, 16, 16, .88); backdrop-filter: blur(12px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .7); }
+    .login-brand { font-size: 2.3rem; line-height: 1; }
+    .login-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; padding: .25rem;
+      border: 1px solid #2d2d2d; border-radius: 2rem; background: rgba(255, 255, 255, .04); }
+    .login-tab { border: 0; border-radius: 2rem; padding: .42rem; background: transparent; color: #bdbdbd;
+      font-size: .88rem; font-weight: 600; cursor: pointer; }
+    .login-tab.active { background: var(--gold); color: var(--ink); }
+  </style>
+</head>
+<body>
+  <video class="login-bg" src="/img/clipFilm.webm" autoplay muted loop playsinline preload="metadata"></video>
+  <div class="login-vignette"></div>
+
+  <main class="login-wrap">
+    <section class="login-card">
+      <div class="text-center mb-4">
+        <a class="logo-nonton login-brand" href="/home.html"><span class="script">Nonton</span>XXI</a>
+        <p class="small text-body-secondary mt-2 mb-0">Pilih Filmnya, Nikmati Momennya</p>
+      </div>
+
+      <div id="mode-tabs" class="login-tabs mb-3" role="group" aria-label="Pilih mode akun">
+        <button type="button" class="login-tab active" data-mode="login">Masuk</button>
+        <button type="button" class="login-tab" data-mode="register">Daftar</button>
+      </div>
+
+      <div id="auth-msg" class="small mb-3"></div>
+
+      <!-- Form Masuk -->
+      <form id="form-login" class="d-grid gap-3">
+        <div>
+          <label class="form-label small" for="l-email">Email</label>
+          <input id="l-email" type="email" class="form-control bg-dark text-white border-secondary" maxlength="150" placeholder="nama@email.com" autocomplete="email" required>
+        </div>
+        <div>
+          <div class="d-flex justify-content-between align-items-center">
+            <label class="form-label small mb-1" for="l-pass">Password</label>
+            <button type="button" id="btn-open-forgot" class="btn btn-link btn-sm p-0 mb-1 text-warning text-decoration-none" style="font-size:.8rem">Lupa password?</button>
+          </div>
+          <input id="l-pass" type="password" class="form-control bg-dark text-white border-secondary" placeholder="Password" autocomplete="current-password" required>
+        </div>
+        <button type="submit" class="btn btn-warning rounded-pill fw-semibold py-2">Masuk</button>
+      </form>
+
+      <!-- Form Lupa Password (Step 1: Minta OTP Reset) -->
+      <form id="form-forgot" class="d-grid gap-3 d-none">
+        <p class="small text-body-secondary mb-0">Masukkan email akunmu yang sudah terdaftar. Kami akan mengirim kode OTP 6 digit untuk mereset password.</p>
+        <div>
+          <label class="form-label small" for="f-email">Email</label>
+          <input id="f-email" type="email" class="form-control bg-dark text-white border-secondary" maxlength="150" placeholder="nama@email.com" autocomplete="email" required>
+        </div>
+        <button type="submit" class="btn btn-warning rounded-pill fw-semibold py-2">Kirim Kode Reset</button>
+        <div class="text-center small">
+          <button type="button" class="btn btn-link btn-sm p-0 text-body-secondary text-decoration-none" data-back-login>Kembali ke Masuk</button>
+        </div>
+      </form>
+
+      <!-- Form Reset Password (Step 2: OTP + Password Baru) -->
+      <form id="form-reset" class="d-grid gap-2 d-none">
+        <p class="small text-body-secondary mb-1">Masukkan kode 6 digit yang dikirim ke <strong id="reset-email-label" class="text-white"></strong> beserta password barumu.</p>
+        <div>
+          <label class="form-label small" for="rs-otp">Kode OTP Reset</label>
+          <input id="rs-otp" class="form-control bg-dark text-white border-secondary text-center fw-bold fs-5" style="letter-spacing:.3em" inputmode="numeric" maxlength="6" placeholder="000000" required>
+        </div>
+        <div>
+          <label class="form-label small" for="rs-pass">Password Baru</label>
+          <input id="rs-pass" type="password" class="form-control bg-dark text-white border-secondary" minlength="6" placeholder="Minimal 6 karakter" autocomplete="new-password" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small" for="rs-pass2">Konfirmasi Password Baru</label>
+          <input id="rs-pass2" type="password" class="form-control bg-dark text-white border-secondary" minlength="6" placeholder="Ketik ulang password baru" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="btn btn-warning rounded-pill fw-semibold py-2">Simpan Password Baru</button>
+        <div class="d-flex justify-content-between small mt-1">
+          <button type="button" id="btn-resend-reset" class="btn btn-link btn-sm p-0 text-warning text-decoration-none">Kirim ulang kode</button>
+          <button type="button" class="btn btn-link btn-sm p-0 text-body-secondary text-decoration-none" data-back-login>Kembali ke Masuk</button>
+        </div>
+      </form>
+
+      <!-- Form Daftar -->
+      <form id="form-register" class="d-grid gap-2 d-none">
+        <div>
+          <label class="form-label small" for="r-name">Nama</label>
+          <input id="r-name" class="form-control bg-dark text-white border-secondary" maxlength="80" placeholder="Nama lengkap" required>
+        </div>
+        <div>
+          <label class="form-label small" for="r-email">Email</label>
+          <input id="r-email" type="email" class="form-control bg-dark text-white border-secondary" maxlength="150" placeholder="nama@email.com" autocomplete="email" required>
+        </div>
+        <div>
+          <label class="form-label small" for="r-pass">Password</label>
+          <input id="r-pass" type="password" class="form-control bg-dark text-white border-secondary" minlength="6" placeholder="Minimal 6 karakter" autocomplete="new-password" required>
+        </div>
+        <div class="mb-2">
+          <label class="form-label small" for="r-pass2">Konfirmasi Password</label>
+          <input id="r-pass2" type="password" class="form-control bg-dark text-white border-secondary" minlength="6" placeholder="Ketik ulang password" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="btn btn-warning rounded-pill fw-semibold py-2">Daftar &amp; Kirim OTP</button>
+      </form>
+
+      <!-- Form Verifikasi OTP (Registrasi & Login 2FA) -->
+      <form id="form-otp" class="d-grid gap-3 d-none">
+        <p class="small text-body-secondary mb-0">Masukkan 6 digit kode OTP yang dikirim ke <strong id="otp-email-label" class="text-white"></strong>.</p>
+        <input id="o-code" class="form-control bg-dark text-white border-secondary text-center fw-bold fs-4" style="letter-spacing:.35em" inputmode="numeric" maxlength="6" placeholder="000000" required>
+        <label class="form-check d-flex align-items-center gap-2 small text-body-secondary m-0" style="cursor:pointer">
+          <input id="o-remember" class="form-check-input m-0" type="checkbox" checked>
+          <span>Ingat perangkat ini selama 30 hari</span>
+        </label>
+        <button type="submit" class="btn btn-warning rounded-pill fw-semibold py-2">Verifikasi &amp; Masuk</button>
+        <div class="d-flex justify-content-between small">
+          <button type="button" id="btn-resend" class="btn btn-link btn-sm p-0 text-warning text-decoration-none">Kirim ulang OTP</button>
+          <button type="button" id="btn-back-login" class="btn btn-link btn-sm p-0 text-body-secondary text-decoration-none">Kembali ke Masuk</button>
+        </div>
+      </form>
+
+      <!-- Login dengan Google -->
+      <div id="google-wrap" class="d-none">
+        <div class="d-flex align-items-center gap-2 my-3">
+          <hr class="flex-grow-1 m-0 opacity-25"><span class="small text-body-secondary">atau</span><hr class="flex-grow-1 m-0 opacity-25">
+        </div>
+        <a id="google-btn" href="/api/google-login.php" class="btn btn-outline-light rounded-pill w-100 d-flex align-items-center justify-content-center gap-2 py-2">
+          <i class="bi bi-google text-warning"></i><span>Masuk dengan Google</span>
+        </a>
+      </div>
+
+      <div class="text-center mt-4">
+        <a href="/home.html" class="small text-body-secondary text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Kembali ke Beranda</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (() => {
+      const sp = new URLSearchParams(location.search);
+      const retRaw = sp.get("return") || "/home.html";
+      const ret = /^\/[^/\\]/.test(retRaw) ? retRaw : "/home.html";
+
+      const msgEl = document.getElementById("auth-msg");
+      const tabs = document.getElementById("mode-tabs");
+      const fLogin = document.getElementById("form-login");
+      const fReg = document.getElementById("form-register");
+      const fOtp = document.getElementById("form-otp");
+      const fForgot = document.getElementById("form-forgot");
+      const fReset = document.getElementById("form-reset");
+      const gWrap = document.getElementById("google-wrap");
+      let otpEmail = "", otpKind = "register", resetEmail = "", googleEnabled = false;
+
+      const setMsg = (txt, ok = false) => {
+        msgEl.className = `small mb-3 ${ok ? "text-success" : "text-danger"}`;
+        msgEl.textContent = txt || "";
+      };
+
+      function showMode(mode) {
+        const isMain = mode === "login" || mode === "register";
+        tabs.classList.toggle("d-none", !isMain);
+        fLogin.classList.toggle("d-none", mode !== "login");
+        fReg.classList.toggle("d-none", mode !== "register");
+        fOtp.classList.toggle("d-none", mode !== "otp");
+        fForgot.classList.toggle("d-none", mode !== "forgot");
+        fReset.classList.toggle("d-none", mode !== "reset");
+        gWrap.classList.toggle("d-none", !googleEnabled || !isMain);
+        document.querySelectorAll(".login-tab").forEach((b) => b.classList.toggle("active", b.dataset.mode === mode));
+      }
+
+      async function postAuth(payload) {
+        const res = await fetch("/api/auth.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        return { ok: res.ok, data: await res.json().catch(() => ({})) };
+      }
+
+      function finish(user) {
+        localStorage.setItem("xxi_user", JSON.stringify(user));
+        location.href = ret;
+      }
+
+      document.querySelectorAll(".login-tab").forEach((b) => {
+        b.onclick = () => { setMsg(""); showMode(b.dataset.mode); };
+      });
+      document.getElementById("btn-back-login").onclick = () => { setMsg(""); showMode("login"); };
+      document.querySelectorAll("[data-back-login]").forEach((b) => { b.onclick = () => { setMsg(""); showMode("login"); }; });
+      document.getElementById("btn-open-forgot").onclick = () => {
+        setMsg("");
+        document.getElementById("f-email").value = document.getElementById("l-email").value.trim();
+        showMode("forgot");
+      };
+
+      fForgot.onsubmit = async (e) => {
+        e.preventDefault();
+        setMsg("");
+        const email = document.getElementById("f-email").value.trim();
+        const btn = fForgot.querySelector("button[type=submit]");
+        btn.disabled = true; btn.textContent = "Mengirim kode...";
+        const { ok, data } = await postAuth({ action: "forgot_request", email });
+        btn.disabled = false; btn.textContent = "Kirim Kode Reset";
+        if (ok) {
+          resetEmail = data.email || email;
+          document.getElementById("reset-email-label").textContent = resetEmail;
+          document.getElementById("rs-otp").value = "";
+          document.getElementById("rs-pass").value = "";
+          document.getElementById("rs-pass2").value = "";
+          showMode("reset");
+          return setMsg(data.message || "Kode reset telah dikirim ke emailmu.", true);
+        }
+        setMsg(data.error || "Gagal mengirim kode reset.");
+      };
+
+      fReset.onsubmit = async (e) => {
+        e.preventDefault();
+        setMsg("");
+        const nw = document.getElementById("rs-pass").value;
+        const cfm = document.getElementById("rs-pass2").value;
+        if (nw !== cfm) return setMsg("Konfirmasi password baru tidak cocok.");
+        const btn = fReset.querySelector("button[type=submit]");
+        btn.disabled = true; btn.textContent = "Menyimpan...";
+        const { ok, data } = await postAuth({
+          action: "forgot_reset",
+          email: resetEmail,
+          otp: document.getElementById("rs-otp").value.trim(),
+          new_password: nw,
+          confirm_password: cfm,
+        });
+        btn.disabled = false; btn.textContent = "Simpan Password Baru";
+        if (ok) {
+          document.getElementById("l-email").value = resetEmail;
+          document.getElementById("l-pass").value = "";
+          showMode("login");
+          return setMsg("Password berhasil direset! Silakan masuk dengan password barumu.", true);
+        }
+        setMsg(data.error || "Gagal mereset password.");
+      };
+
+      document.getElementById("btn-resend-reset").onclick = async (e) => {
+        e.target.disabled = true;
+        const { ok, data } = await postAuth({ action: "forgot_request", email: resetEmail });
+        e.target.disabled = false;
+        setMsg(ok ? (data.message || "Kode reset baru telah dikirim.") : (data.error || "Gagal mengirim ulang kode."), ok);
+      };
+
+      fLogin.onsubmit = async (e) => {
+        e.preventDefault();
+        setMsg("");
+        const btn = fLogin.querySelector("button[type=submit]");
+        btn.disabled = true; btn.textContent = "Memproses...";
+        const { ok, data } = await postAuth({
+          action: "login",
+          email: document.getElementById("l-email").value.trim(),
+          password: document.getElementById("l-pass").value,
+        });
+        btn.disabled = false; btn.textContent = "Masuk";
+        if (ok && data.user) return finish(data.user);
+        if (ok && data.need_login_otp) {
+          otpKind = "login_2fa";
+          otpEmail = data.email;
+          document.getElementById("otp-email-label").textContent = otpEmail;
+          document.getElementById("o-code").value = "";
+          document.getElementById("o-remember").checked = true;
+          showMode("otp");
+          return setMsg("Perangkat baru terdeteksi. Kode OTP login telah dikirim ke emailmu.", true);
+        }
+        if (data.need_otp) {
+          otpKind = "register";
+          otpEmail = data.email;
+          document.getElementById("otp-email-label").textContent = otpEmail;
+          document.getElementById("o-code").value = "";
+          document.getElementById("o-remember").checked = true;
+          showMode("otp");
+          return setMsg(data.error);
+        }
+        setMsg(data.error || "Gagal masuk.");
+      };
+
+      fReg.onsubmit = async (e) => {
+        e.preventDefault();
+        setMsg("");
+        const pass = document.getElementById("r-pass").value;
+        const pass2 = document.getElementById("r-pass2").value;
+        if (pass !== pass2) return setMsg("Konfirmasi password tidak cocok.");
+        const btn = fReg.querySelector("button[type=submit]");
+        btn.disabled = true; btn.textContent = "Mengirim OTP...";
+        const { ok, data } = await postAuth({
+          action: "register",
+          name: document.getElementById("r-name").value.trim(),
+          email: document.getElementById("r-email").value.trim(),
+          password: pass,
+        });
+        btn.disabled = false; btn.textContent = "Daftar & Kirim OTP";
+        if (ok && data.need_otp) {
+          otpKind = "register";
+          otpEmail = data.email;
+          document.getElementById("otp-email-label").textContent = otpEmail;
+          document.getElementById("o-code").value = "";
+          document.getElementById("o-remember").checked = true;
+          showMode("otp");
+          return setMsg("Kode OTP telah dikirim ke emailmu.", true);
+        }
+        setMsg(data.error || "Gagal mendaftar.");
+      };
+
+      fOtp.onsubmit = async (e) => {
+        e.preventDefault();
+        setMsg("");
+        const btn = fOtp.querySelector("button[type=submit]");
+        btn.disabled = true; btn.textContent = "Memverifikasi...";
+        const { ok, data } = await postAuth({
+          action: otpKind === "login_2fa" ? "verify_login_otp" : "verify_otp",
+          email: otpEmail,
+          otp: document.getElementById("o-code").value.trim(),
+          remember_device: document.getElementById("o-remember").checked,
+        });
+        btn.disabled = false; btn.textContent = "Verifikasi & Masuk";
+        if (ok && data.user) return finish(data.user);
+        setMsg(data.error || "OTP tidak valid.");
+      };
+
+      document.getElementById("btn-resend").onclick = async (e) => {
+        e.target.disabled = true;
+        const { ok, data } = await postAuth({
+          action: otpKind === "login_2fa" ? "resend_login_otp" : "resend_otp",
+          email: otpEmail,
+        });
+        e.target.disabled = false;
+        setMsg(ok ? "Kode OTP baru telah dikirim ke emailmu." : (data.error || "Gagal mengirim ulang OTP."), ok);
+      };
+
+      document.getElementById("google-btn").href = `/api/google-login.php?return=${encodeURIComponent(ret)}`;
+      if (sp.get("auth_err")) setMsg(sp.get("auth_err"));
+
+      fetch("/api/auth.php", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : {}))
+        .then((d) => {
+          if (d.user) return finish(d.user);
+          googleEnabled = !!d.google_enabled;
+          showMode(sp.get("mode") === "register" ? "register" : "login");
+        })
+        .catch(() => showMode("login"));
+    })();
+  </script>
+</body>
+</html>

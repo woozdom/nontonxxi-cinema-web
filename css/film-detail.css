@@ -1,0 +1,116 @@
+.film-detail-page {
+    min-height: 100vh;
+    background: #0d0d0d;
+    color: white;
+    font-family: var(--font-body), Arial, sans-serif;
+}
+
+.detail-container {
+    max-width: 1152px;
+}
+
+.film-detail-page .logo-nonton {
+    font-size: clamp(2rem, 4vw, 3rem);
+}
+
+.detail-back {
+    color: white;
+    font-family: 'Viga', sans-serif;
+    font-size: 1.25rem;
+}
+
+.detail-back:hover {
+    color: #e7c301;
+}
+
+.detail-poster {
+    display: block;
+    max-width: 332px;
+    aspect-ratio: 332 / 427;
+    object-fit: cover;
+    border-radius: 16px;
+}
+
+.detail-title {
+    font-family: 'Viga', sans-serif;
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 400;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+}
+
+.detail-genre {
+    color: #e7c301;
+    font-size: 1rem;
+}
+
+.detail-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+}
+
+.detail-copy {
+    font-size: 1.125rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.btn-detail-ticket {
+    --bs-btn-color: #0d0d0d;
+    --bs-btn-bg: #e7c301;
+    --bs-btn-border-color:#e7c301;
+
+    --bs-btn-hover-color: #0d0d0d;
+    --bs-btn-hover-bg: #f4d52c;
+    --bs-btn-hover-border-color: #f4d52c;
+
+    --bs-btn-disabled-color: #0d0d0d;
+    --bs-btn-disabled-bg: #e7c301;
+    --bs-btn-disabled-border-color: #e7c301;
+
+    font-weight: 700;
+}
+
+@media(max-width: 767.98px) {
+    .detail-poster{
+        margin-inline: auto;
+    }
+    .detail-heading {
+        font-size: 1.25rem;
+    }
+    .detail-copy{
+        font-size: 1rem;
+    }
+}
+
+/* Ulasan & rating penonton */
+.rv-box { border: 1px solid rgba(231, 195, 1, .35); border-radius: 1rem; background: #141414; padding: 1.25rem; }
+.rv-avg { font-size: 1.35rem; font-weight: 700; color: #cfa11c; }
+.rv-stars { display: inline-flex; gap: .35rem; }
+.rv-star { background: none; border: 0; padding: 0; font-size: 1.6rem; color: #cfa11c; opacity: .55; cursor: pointer; line-height: 1; }
+.rv-star.active, .rv-star:hover { color: #e7c301; opacity: 1; }
+.rv-card { border: 1px solid #262626; border-radius: .85rem; background: #141414; padding: 1rem 1.15rem; }
+.rv-card-stars { color: #cfa11c; font-size: .9rem; letter-spacing: 1px; }
+.rv-vote { display: inline-flex; align-items: center; gap: .35rem; padding: .25rem .7rem; border: 1px solid #333;
+    border-radius: 2rem; background: transparent; font-size: .8rem; cursor: pointer; }
+.rv-vote[data-vote="up"] { border-color: rgba(34, 197, 94, .5); color: #22c55e; }
+.rv-vote[data-vote="up"]:hover, .rv-vote.active-up { border-color: #22c55e; background: rgba(34, 197, 94, .2); color: #4ade80; }
+.rv-vote[data-vote="down"] { border-color: rgba(239, 68, 68, .5); color: #ef4444; }
+.rv-vote[data-vote="down"]:hover, .rv-vote.active-down { border-color: #ef4444; background: rgba(239, 68, 68, .2); color: #f87171; }
+.rv-report { display: inline-flex; align-items: center; gap: .3rem; background: none; border: 0; padding: .2rem .4rem;
+    color: #888; font-size: .78rem; cursor: pointer; }
+.rv-report:hover { color: #f59e0b; }
+.rv-report.reported { color: #ef4444; cursor: default; opacity: .85; }
+
+.rv-break-score { font-size: 2rem; font-weight: 700; line-height: 1; color: #fff; }
+.rv-break-row { display: grid; grid-template-columns: auto 2.8rem 1fr 3.4rem; align-items: center; gap: .65rem; cursor: pointer; user-select: none; }
+.rv-break-row.muted { opacity: .45; }
+.rv-bar { height: .45rem; border-radius: 99px; background: #2a2a2a; overflow: hidden; }
+.rv-bar-fill { height: 100%; border-radius: 99px; background: #cfa11c; transition: width .25s ease; }
+
+.rv-card.rv-mine { border-color: rgba(231, 195, 1, .55); }
+.rv-vote-static { display: inline-flex; align-items: center; gap: .3rem; padding: .2rem .6rem; border: 1px solid #2b2b2b; border-radius: 2rem; color: #8c8c8c; font-size: .78rem; }
+.rv-spoiler-blur { filter: blur(6px); user-select: none; pointer-events: none; transition: filter .2s ease; }
+.rv-spoiler-wrap.revealed .rv-spoiler-blur { filter: none; user-select: text; pointer-events: auto; }
+.rv-spoiler-wrap.revealed .rv-spoiler-btn { display: none; }

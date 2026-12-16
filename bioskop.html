@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bioskop – Pilih Lokasi – NontonXXI</title>
+  <meta name="description" content="Daftar lokasi bioskop NontonXXI, alamat, jam operasional, dan jadwal tayang studio.">
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/bootstrap-icons.min.css?v=2" rel="stylesheet">
+  <link href="/css/style.css?v=7" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    .loc-page { min-height: 100vh; background: #0d0d0d; color: #fff; font-family: var(--font-body), sans-serif; }
+    .loc-wrap { max-width: 1152px; }
+    .loc-banner {
+      border: 1px solid rgba(207, 161, 28, .55); border-radius: 1.1rem; padding: 1.35rem 1.5rem;
+      background: linear-gradient(135deg, rgba(231, 195, 1, .14), #141414 55%);
+    }
+    .loc-eyebrow {
+      display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .7rem; border-radius: 2rem;
+      border: 1px solid rgba(231, 195, 1, .5); background: rgba(231, 195, 1, .1);
+      color: #e7c301; font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+    }
+    .loc-title { font-family: 'Viga', var(--font-heading), sans-serif; font-size: clamp(1.7rem, 3.2vw, 2.35rem); font-weight: 400; line-height: 1.1; }
+    .loc-tab {
+      padding: .4rem 1.05rem; border: 1px solid #3a3a3a; border-radius: 2rem; background: #141414;
+      color: #ddd; font-size: .84rem; font-weight: 600; cursor: pointer; transition: all .15s ease;
+    }
+    .loc-tab:hover { border-color: #e7c301; color: #e7c301; }
+    .loc-tab.active { background: #e7c301; border-color: #e7c301; color: #0d0d0d; }
+    .loc-search { position: relative; min-width: 220px; }
+    .loc-search .bi { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: #888; }
+    .loc-search input { padding-left: 2.3rem; background: #141414; border-color: #3a3a3a; color: #fff; }
+    .loc-search input:focus { background: #181818; border-color: #cfa11c; box-shadow: none; color: #fff; }
+    .loc-card {
+      display: flex; flex-direction: column; height: 100%; padding: 1.2rem 1.25rem;
+      border: 1px solid #262626; border-radius: 1rem; background: #141414;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .loc-card:hover { border-color: #cfa11c; transform: translateY(-2px); }
+    .loc-ico {
+      width: 2.75rem; height: 2.75rem; flex-shrink: 0; display: grid; place-items: center;
+      border-radius: .75rem; background: rgba(231, 195, 1, .14); color: #e7c301; font-size: 1.25rem;
+    }
+    .loc-btn-gold { background: #e7c301; border: 1px solid #e7c301; color: #0d0d0d; font-weight: 700; }
+    .loc-btn-gold:hover { background: #f4d52c; border-color: #f4d52c; color: #0d0d0d; }
+  </style>
+</head>
+<body class="loc-page">
+  <nav class="top-nav">
+    <div class="container loc-wrap py-2 d-flex justify-content-between align-items-center gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <a class="logo-nonton" href="/home.html"><span class="script">Nonton</span>XXI</a>
+        <div class="nav-loc"></div>
+      </div>
+      <div class="nav-user"></div>
+    </div>
+  </nav>
+
+  <main class="container loc-wrap py-4 pb-5">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="/home.html">Beranda</a></li>
+        <li class="breadcrumb-item active" aria-current="page">Bioskop</li>
+      </ol>
+    </nav>
+
+    <section class="loc-banner mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+          <span class="loc-eyebrow mb-2"><i class="bi bi-camera-reels-fill"></i>LOKASI &amp; JADWAL STUDIO</span>
+          <h1 class="loc-title mb-1">Daftar Bioskop NontonXXI</h1>
+          <p class="small text-body-secondary mb-0">Pilih bioskop terdekat untuk melihat film tayang, jam studio, dan ketersediaan kursi.</p>
+        </div>
+        <span id="loc-count" class="badge rounded-pill text-bg-dark border border-warning text-warning px-3 py-2">Memuat...</span>
+      </div>
+    </section>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div id="city-list" class="d-flex flex-wrap gap-2" role="group" aria-label="Pilih kota"></div>
+      <div class="loc-search flex-grow-1 flex-md-grow-0">
+        <i class="bi bi-search"></i>
+        <input id="loc-q" type="search" class="form-control form-control-sm rounded-pill" placeholder="Cari bioskop atau alamat..." aria-label="Cari bioskop atau alamat">
+      </div>
+    </div>
+
+    <div id="cinema-list" class="row row-cols-1 row-cols-md-2 g-3 g-md-4"></div>
+  </main>
+
+  <script src="/js/user.js?v=6"></script>
+  <script>
+    (() => {
+      const $ = (s) => document.querySelector(s);
+      const { esc } = window.XXIUser;
+      let cities = [], cafes = [], activeCity = 0;
+
+      function isOpenWib(hours) {
+        const m = String(hours || "").match(/(\d{1,2})[:.](\d{2})\s*[-–]\s*(\d{1,2})[:.](\d{2})/);
+        if (!m) return null;
+        const [oh, om, ch, cm] = m.slice(1).map(Number);
+        const parts = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(new Date());
+        const now = Number(parts.find((p) => p.type === "hour")?.value || 0) * 60 + Number(parts.find((p) => p.type === "minute")?.value || 0);
+        const op = oh * 60 + om, cl = ch * 60 + cm;
+        return cl >= op ? (now >= op && now <= cl) : (now >= op || now <= cl);
+      }
+
+      function render() {
+        const q = $("#loc-q").value.trim().toLowerCase();
+        $("#city-list").innerHTML = [
+          `<button type="button" class="loc-tab${activeCity === 0 ? " active" : ""}" data-city="0" aria-pressed="${activeCity === 0}">Semua Kota</button>`,
+          ...cities.map((c) =>
+            `<button type="button" class="loc-tab${c.id === activeCity ? " active" : ""}" data-city="${c.id}" aria-pressed="${c.id === activeCity}">${esc(c.name)}</button>`
+          ),
+        ].join("");
+
+        const shown = cafes.filter((c) =>
+          (activeCity === 0 || c.city_id === activeCity) &&
+          (!q || `${c.name} ${c.address || ""} ${c.city_name || ""}`.toLowerCase().includes(q))
+        );
+        $("#loc-count").textContent = `${shown.length} Bioskop Tersedia`;
+        $("#cinema-list").innerHTML = shown.length
+          ? shown.map((c) => {
+              const open = isOpenWib(c.hours);
+              const statusBadge = open === null ? "" : `<span class="badge rounded-pill ${open ? "text-bg-success" : "text-bg-secondary"}" style="font-size:.68rem">${open ? "Buka" : "Tutup"}</span>`;
+              return `
+              <div class="col">
+                <article class="loc-card">
+                  <div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+                    <div class="d-flex align-items-center gap-3 min-w-0">
+                      <span class="loc-ico"><i class="bi bi-camera-reels-fill"></i></span>
+                      <div class="min-w-0">
+                        <h2 class="h6 fw-bold text-white mb-1 text-uppercase">${esc(c.name)}</h2>
+                        <span class="badge text-bg-dark border border-secondary text-warning">${esc(c.city_name)}</span>
+                      </div>
+                    </div>
+                    ${statusBadge}
+                  </div>
+                  <div class="small text-body-secondary d-grid gap-1 mb-3">
+                    <div><i class="bi bi-geo-alt text-warning me-2"></i>${esc(c.address || "Alamat belum tersedia")}</div>
+                    <div><i class="bi bi-clock text-warning me-2"></i>${esc(c.hours || "10:00 - 22:00")} WIB</div>
+                  </div>
+                  <div class="mt-auto d-flex flex-wrap gap-2 pt-2 border-top border-secondary-subtle">
+                    <a href="/cinema.php?id=${c.id}" class="btn loc-btn-gold btn-sm rounded-pill px-3 flex-grow-1">Lihat Jadwal &amp; Tiket <i class="bi bi-arrow-right ms-1"></i></a>
+                    <a href="/foodies/${c.id}" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="bi bi-cup-straw me-1"></i>Foodies</a>
+                  </div>
+                </article>
+              </div>`;
+            }).join("")
+          : `<div class="col-12"><p class="text-body-secondary small">${q ? "Bioskop tidak ditemukan untuk kata kunci tersebut." : "Belum ada bioskop di kota ini."}</p></div>`;
+      }
+
+      $("#city-list").addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-city]");
+        if (!btn) return;
+        activeCity = +btn.dataset.city;
+        if (activeCity > 0) {
+          const picked = cities.find((c) => c.id === activeCity);
+          if (picked) window.XXIUser?.setCity({ id: picked.id, name: picked.name });
+        }
+        render();
+      });
+      $("#loc-q").addEventListener("input", render);
+
+      fetch("/api/locations.php")
+        .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then((data) => {
+          cities = data.cities.map((c) => ({ ...c, id: +c.id }));
+          cafes = data.cafes.map((c) => ({ ...c, id: +c.id, city_id: +c.city_id }));
+          const saved = window.XXIUser?.getCity();
+          activeCity = (saved && cities.find((c) => c.id === +saved.id)?.id) || cities[0]?.id || 0;
+          render();
+        })
+        .catch(() => {
+          $("#loc-count").textContent = "Gagal memuat";
+          $("#cinema-list").innerHTML = `<div class="col-12"><p class="text-danger small">Daftar bioskop gagal dimuat. Pastikan server PHP dan MySQL menyala.</p></div>`;
+        });
+      window.addEventListener("xxi:city", (e) => {
+        if (cities.some((c) => c.id === +e.detail?.id)) { activeCity = +e.detail.id; render(); }
+      });
+    })();
+  </script>
+</body>
+</html>

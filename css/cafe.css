@@ -1,0 +1,106 @@
+/* Halaman menu Café / Foodies: tata letak dark-gold serasi dengan home, film, dan detail film */
+.cf-page {
+  min-height: 100vh;
+  background: #0d0d0d;
+  color: #fff;
+  font-family: var(--font-body), sans-serif;
+}
+.cf-wrap { max-width: 1152px; }
+
+/* Banner Header Café Berbingkai */
+.cf-header {
+  border: 1px solid rgba(207, 161, 28, .6);
+  border-radius: 1.15rem;
+  padding: 1.25rem 1.45rem;
+  background: linear-gradient(135deg, rgba(207, 161, 28, .18), #141414 58%);
+}
+.cf-eyebrow {
+  display: inline-flex; align-items: center; gap: .4rem;
+  padding: .2rem .72rem; border-radius: 2rem;
+  border: 1px solid rgba(231, 195, 1, .5); background: rgba(231, 195, 1, .12);
+  color: #e7c301; font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+}
+.cf-venue {
+  font-family: 'Viga', var(--font-heading), sans-serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.3rem);
+  font-weight: 400; line-height: 1.1; color: #fff; text-transform: uppercase;
+}
+.cf-btn-gold { background: #e7c301; border: 1px solid #e7c301; color: #0d0d0d; font-weight: 700; }
+.cf-btn-gold:hover, .cf-btn-gold:focus { background: #f4d52c; border-color: #f4d52c; color: #0d0d0d; }
+.cf-btn-gold:disabled { background: #4a421f; border-color: #4a421f; color: #9c9577; opacity: 1; }
+.cf-btn-outline { background: transparent; border: 1px solid #cfa11c; color: #e7c301; font-weight: 600; }
+.cf-btn-outline:hover { background: rgba(231, 195, 1, .14); border-color: #e7c301; color: #fff; }
+
+/* Deretan Banner Promo */
+.cf-banners {
+  border: 1px solid rgba(207, 161, 28, .45); border-radius: 1rem;
+  background: #141414; padding: .85rem;
+}
+.cf-banners .banner { border-radius: .75rem; }
+
+/* Tab Kategori & Pencarian */
+.cf-page .nav-pills { --bs-nav-pills-link-active-bg: #e7c301; --bs-nav-pills-link-active-color: #0d0d0d; }
+.cf-page .nav-pills .nav-link {
+  background: #141414; border: 1px solid #333; color: #d8d8d8;
+  font-size: .82rem; font-weight: 600; white-space: nowrap; transition: all .15s ease;
+}
+.cf-page .nav-pills .nav-link:hover { border-color: #cfa11c; color: #e7c301; }
+.cf-page .nav-pills .nav-link.active { background: #e7c301; border-color: #e7c301; color: #0d0d0d; }
+.cf-cat-title {
+  font-family: 'Viga', var(--font-heading), sans-serif;
+  font-size: 1.35rem; color: #fff; margin-bottom: .9rem;
+}
+
+/* Kartu Item Menu Dark-Gold */
+.cf-item {
+  display: flex; gap: .95rem; height: 100%; padding: 1rem;
+  border: 1px solid #262626; border-radius: .95rem; background: #141414;
+  transition: border-color .18s ease, transform .18s ease;
+}
+.cf-item:hover { border-color: #cfa11c; transform: translateY(-2px); }
+.cf-item-title { font-size: .96rem; font-weight: 700; color: #fff; margin: 0 0 .3rem; }
+.cf-item-desc {
+  font-size: .8rem; color: #a9aab0; line-height: 1.4; margin-bottom: .75rem;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.cf-item-price { font-size: .92rem; font-weight: 700; color: #e7c301; }
+.cf-item-img {
+  width: 92px; height: 92px; flex-shrink: 0; object-fit: cover;
+  border-radius: .75rem; border: 1px solid #2b2b2b; align-self: flex-start;
+}
+
+/* Keranjang Melayang Dark-Gold */
+.cf-cart {
+  top: 4.75rem; border: 1px solid #cfa11c; border-radius: 1rem;
+  background: #141414; padding: 1.15rem; color: #fff;
+}
+a.cf-cart:not([hidden]) { display: block; }
+.cf-cart-item { padding: .75rem 0; border-bottom: 1px solid #262626; }
+.cf-cart-item:last-child { border-bottom: 0; }
+.cf-qty-btn {
+  border: 1px solid #3a3a3a; background: #1b1b1b; color: #fff;
+  padding: .15rem .55rem; font-size: .82rem; line-height: 1.3;
+}
+.cf-qty-btn:hover { border-color: #cfa11c; color: #e7c301; }
+.cf-qty-val {
+  border-top: 1px solid #3a3a3a; border-bottom: 1px solid #3a3a3a;
+  background: #141414; color: #e7c301; font-weight: 700;
+  padding: .15rem .65rem; font-size: .82rem; line-height: 1.3;
+}
+
+/* Modal Dark-Gold */
+.cf-modal .modal-content {
+  background: #141414; color: #fff; border: 1px solid #cfa11c; border-radius: 1rem; overflow: hidden;
+}
+.cf-modal .modal-header, .cf-modal .modal-footer { border-color: #262626; }
+#info.cf-modal .modal-header { justify-content: space-between; border-bottom: 1px solid #262626; }
+#pickup.cf-modal .form-check-input { border-color: rgba(255, 255, 255, .35); }
+#pickup.cf-modal .form-switch .form-check-input:not(:checked):not(:focus) {
+  --bs-form-switch-bg: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba%28255, 255, 255, 0.65%29'/%3e%3c/svg%3e");
+}
+#pickup.cf-modal .form-check-input:checked { background-color: #e7c301; border-color: #e7c301; }
+.cf-modal .prices dt { color: #e7c301; font-weight: 700; margin-bottom: .35rem; }
+.cf-modal .prices dd { color: #d8d8d8; margin: 0 0 .2rem; }
+.cf-pickup-box { background: #1b1b1b; border: 1px solid #2c2c2c; border-radius: .85rem; padding: .9rem 1rem; }
+.cf-modal .notice-icon.info { background: rgba(231, 195, 1, .16); color: #e7c301; border: 1px solid rgba(231, 195, 1, .45); }
+.cf-modal .notice-icon.closed { background: rgba(239, 68, 68, .15); color: #f87171; border: 1px solid rgba(239, 68, 68, .4); }

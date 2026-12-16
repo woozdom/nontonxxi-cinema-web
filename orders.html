@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pesanan Saya – NontonXXI</title>
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/bootstrap-icons.min.css?v=2" rel="stylesheet">
+  <link href="/css/style.css?v=7" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <nav class="top-nav no-print">
+    <div class="container py-2 d-flex justify-content-between align-items-center gap-2" style="max-width: 820px">
+      <div class="d-flex align-items-center gap-3">
+        <a class="logo-nonton" href="/home.html"><span class="script">Nonton</span>XXI</a>
+        <div class="nav-loc"></div>
+      </div>
+      <div class="nav-user"></div>
+    </div>
+  </nav>
+
+  <main class="container py-4 pb-5" style="max-width: 820px">
+    <div class="d-flex justify-content-between align-items-center mb-3 no-print">
+      <h1 class="h4 mb-0">Pesanan Saya</h1>
+      <a href="/mfood.html" class="btn btn-outline-warning btn-sm rounded-pill px-3">Pesan Makanan</a>
+    </div>
+
+    <div id="guest-bar" class="alert alert-dark border-warning-subtle d-flex justify-content-between align-items-center gap-2 no-print d-none">
+      <span class="small">Kamu belum masuk. Masuk untuk menyinkronkan riwayat tiket &amp; pesananmu di semua perangkat.</span>
+      <button type="button" id="btn-login-prompt" class="btn btn-warning btn-sm rounded-pill px-3 flex-shrink-0">Masuk</button>
+    </div>
+
+    <div id="invoice-view" class="mb-4" hidden>
+      <div id="invoice-body"></div>
+      <div class="d-flex flex-wrap justify-content-end gap-2 mt-3 no-print">
+        <a id="btn-review-inv" href="#" class="btn btn-warning btn-sm rounded-pill px-4 fw-semibold d-none"><i class="bi bi-star-fill me-1"></i>Tulis Ulasan</a>
+        <button type="button" id="btn-resume-inv" class="btn btn-warning btn-sm rounded-pill px-4 fw-semibold d-none"><i class="bi bi-credit-card me-1"></i>Lanjutkan Pembayaran</button>
+        <button type="button" id="btn-close-inv" class="btn btn-outline-light btn-sm rounded-pill px-4">Kembali ke Daftar</button>
+        <button type="button" id="btn-print-inv" class="btn btn-outline-warning btn-sm rounded-pill px-4 fw-semibold" onclick="window.print()"><i class="bi bi-printer me-1"></i>Cetak Invoice</button>
+      </div>
+    </div>
+
+    <div id="order-list" class="d-grid gap-3 no-print"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="/js/user.js?v=7"></script>
+  <script>
+    const { esc, rp } = XXIUser;
+    const listEl = document.getElementById("order-list");
+    const invView = document.getElementById("invoice-view");
+    const invBody = document.getElementById("invoice-body");
+    const resumeInvBtn = document.getElementById("btn-resume-inv");
+    const reviewInvBtn = document.getElementById("btn-review-inv");
+    let activeInv = null;
+
+    function badgeOf(st) {
+      if (st === "success") return { cls: "text-bg-warning", text: "LUNAS" };
+      if (st === "unpaid") return { cls: "text-bg-danger", text: "BELUM DIBAYAR" };
+      return { cls: "text-bg-secondary", text: "MENUNGGU" };
+    }
+
+    function openInvoice(inv) {
+      activeInv = inv;
+      invBody.innerHTML = XXIUser.renderInvoice(inv);
+      XXIUser.renderQRs(invBody);
+      resumeInvBtn.classList.toggle("d-none", !(inv.status !== "success" && inv.snapToken));
+      const canRevInv = inv.type === "ticket" && inv.status === "success" && !!inv.redeemedAt && !!inv.filmId;
+      reviewInvBtn.classList.toggle("d-none", !canRevInv);
+      if (canRevInv) {
+        reviewInvBtn.href = `/film-detail.php?id=${Number(inv.filmId)}#reviews-section`;
+        reviewInvBtn.className = inv.hasReviewed
+          ? "btn btn-outline-success btn-sm rounded-pill px-4"
+          : "btn btn-warning btn-sm rounded-pill px-4 fw-semibold";
+        reviewInvBtn.innerHTML = inv.hasReviewed
+          ? `<i class="bi bi-check2-circle me-1"></i>Lihat Ulasan`
+          : `<i class="bi bi-star-fill me-1"></i>Tulis Ulasan`;
+      }
+      invView.hidden = false;
+      listEl.hidden = true;
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    async function syncOrder(inv) {
+      const res = await fetch("/api/orders.php", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order_code: inv.id }),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Gagal memverifikasi transaksi.");
+      return data;
+    }
+
+    async function resumePayment(inv) {
+      if (!inv?.snapToken) return alert("Token pembayaran tidak tersedia untuk pesanan ini.");
+      if (inv.status === "unpaid" && inv.expiresAt && Date.now() > inv.expiresAt) {
+        return alert("Batas waktu pembayaran pesanan ini sudah habis. Silakan buat pesanan baru.");
+      }
+      try { await XXIUser.loadSnap(); } catch (e) { return alert(e.message || "Midtrans Snap gagal dimuat."); }
+      const finish = async (fallbackStatus) => {
+        try {
+          const data = await syncOrder(inv);
+          const nextStatus = data.payment_status === "paid" ? "success" : fallbackStatus;
+          const updated = { ...inv, status: nextStatus };
+          XXIUser.saveInvoice(updated);
+          renderOrders();
+          openInvoice(updated);
+        } catch (err) {
+          alert(err.message || "Gagal menyimpan transaksi.");
+        }
+      };
+      window.snap.pay(inv.snapToken, {
+        onSuccess: () => finish("success"),
+        onPending: () => finish("pending"),
+        onError: () => alert("Pembayaran gagal di Midtrans."),
+        onClose: () => {},
+      });
+    }
+
+    let dbOrders = [];
+    let dbLoaded = false;
+
+    function dbToInvoice(r, u) {
+      const isTicket = r.order_type === "ticket";
+      const seatsArr = r.seats ? String(r.seats).split(",").map((s) => s.trim()).filter(Boolean) : [];
+      const schedStr = r.show_date
+        ? `${r.studio || "Studio 1"} · ${new Date(r.show_date + "T00:00:00").toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" })}, ${String(r.show_time || "").slice(0, 5)}`
+        : "";
+      return {
+        id: r.order_code,
+        type: isTicket ? "ticket" : "food",
+        status: r.payment_status === "paid" ? "success" : "pending",
+        redeemedAt: r.redeemed_at || null,
+        snapToken: r.snap_token || "",
+        expiresAt: r.expires_at ? new Date(String(r.expires_at).replace(" ", "T") + "+07:00").getTime() : null,
+        scheduleId: r.schedule_id ? Number(r.schedule_id) : null,
+        filmId: r.film_id ? Number(r.film_id) : null,
+        hasReviewed: Number(r.has_reviewed) === 1,
+        createdAt: String(r.created_at || "").replace(" ", "T"),
+        userName: u?.name || "Tamu",
+        userEmail: u?.email || "-",
+        cafeName: r.cafe_name,
+        filmTitle: r.film_title || "",
+        schedule: schedStr,
+        seats: seatsArr,
+        pickupAt: String(r.created_at || "").replace(" ", "T"),
+        method: r.method,
+        items: [{ qty: 1, name: r.items_text, price: Number(r.total) }],
+        subtotal: Number(r.total),
+        adminFee: 0,
+        total: Number(r.total),
+      };
+    }
+
+    function mergedOrders() {
+      const u = XXIUser.get();
+      const now = Date.now();
+      const dbIds = new Set(dbOrders.map((r) => r.order_code));
+      const local = XXIUser.getInvoices().filter((o) => {
+        if (o.status === "unpaid" && o.expiresAt && now > o.expiresAt) return false;
+        // Setelah data server dimuat, hapus cache pesanan lokal belum lunas yang sudah kedaluwarsa/dihapus di server.
+        if (u && dbLoaded && o.status !== "success" && !dbIds.has(o.id)) return false;
+        return true;
+      });
+      const filteredLocal = u
+        ? local.filter((o) => !o.userEmail || o.userEmail === "-" || o.userEmail === u.email)
+        : local.filter((o) => !o.userEmail || o.userEmail === "-");
+      const byId = new Map();
+      filteredLocal.forEach((o) => byId.set(o.id, u?.name && o.userEmail === u.email ? { ...o, userName: u.name } : o));
+      dbOrders.forEach((r) => {
+        const dbInv = dbToInvoice(r, u);
+        const ex = byId.get(dbInv.id);
+        if (ex) {
+          byId.set(dbInv.id, {
+            ...ex,
+            userName: dbInv.userName,
+            status: dbInv.status === "success" ? "success" : ex.status,
+            redeemedAt: dbInv.redeemedAt || ex.redeemedAt || null,
+            filmId: dbInv.filmId || ex.filmId || null,
+            hasReviewed: !!(dbInv.hasReviewed || ex.hasReviewed),
+            snapToken: dbInv.status === "success" ? "" : (ex.snapToken || dbInv.snapToken),
+            expiresAt: dbInv.expiresAt || ex.expiresAt,
+          });
+        } else {
+          byId.set(dbInv.id, dbInv);
+        }
+      });
+      return [...byId.values()].sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+    }
+
+    function renderOrders() {
+      const u = XXIUser.get();
+      document.getElementById("guest-bar").classList.toggle("d-none", !!u);
+      const rows = mergedOrders();
+      listEl.innerHTML = rows.length ? rows.map((o) => {
+        const b = badgeOf(o.status);
+        const canResume = o.status !== "success" && !!o.snapToken;
+        const isTkt = o.type === "ticket";
+        const ciBadge = o.status === "success"
+          ? `<span class="badge rounded-pill ${o.redeemedAt ? "text-bg-info" : "text-bg-secondary"}">${o.redeemedAt ? (isTkt ? "Sudah Check-In" : "Sudah Diambil") : (isTkt ? "Belum Check-In" : "Belum Diambil")}</span>`
+          : "";
+        const canReview = isTkt && o.status === "success" && !!o.redeemedAt && !!o.filmId;
+        const revLink = canReview
+          ? (o.hasReviewed
+              ? `<a href="/film-detail.php?id=${Number(o.filmId)}#reviews-section" class="btn btn-outline-success btn-sm rounded-pill px-3"><i class="bi bi-check2-circle me-1"></i>Lihat Ulasan</a>`
+              : `<a href="/film-detail.php?id=${Number(o.filmId)}#reviews-section" class="btn btn-warning btn-sm rounded-pill px-3 fw-semibold"><i class="bi bi-star-fill me-1"></i>Tulis Ulasan</a>`)
+          : "";
+        return `
+        <article class="card border-secondary-subtle" style="background:#161616">
+          <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+            <div>
+              <div class="d-flex flex-wrap align-items-center gap-2 mb-1">
+                <strong class="text-uppercase">${esc(o.cafeName)}</strong>
+                <span class="badge rounded-pill ${b.cls}">${b.text}</span>
+                ${ciBadge}
+              </div>
+              <div class="small text-body-secondary">${esc(o.id)} · ${esc(o.method)}</div>
+              <div class="small mt-1">${(o.items || []).map((i) => `${+i.qty > 1 ? `${+i.qty}× ` : ""}${esc(i.name)}`).join(", ")}</div>
+            </div>
+            <div class="text-end">
+              <div class="fw-bold mb-2" style="color:var(--gold)">${rp(o.total)}</div>
+              <div class="d-flex flex-wrap justify-content-end gap-2">
+                ${canResume ? `<button type="button" class="btn btn-warning btn-sm rounded-pill px-3 fw-semibold" data-resume="${esc(o.id)}">Lanjutkan Pembayaran</button>` : ""}
+                ${revLink}
+                <button type="button" class="btn btn-outline-light btn-sm rounded-pill px-3" data-inv="${esc(o.id)}">Lihat Invoice</button>
+              </div>
+            </div>
+          </div>
+        </article>`;
+      }).join("") : `<p class="text-center text-body-secondary my-5">Belum ada pesanan. Yuk pesan tiket atau menu di <a href="/home.html">beranda</a>!</p>`;
+    }
+
+    async function loadServerOrders() {
+      try {
+        const res = await fetch("/api/orders.php", { cache: "no-store" });
+        dbLoaded = res.ok;
+        dbOrders = res.ok ? (await res.json()) : [];
+        if (dbLoaded && XXIUser.get()) {
+          const dbIds = new Set(dbOrders.map((r) => r.order_code));
+          const cleaned = XXIUser.getInvoices().filter((o) => o.status === "success" || dbIds.has(o.id));
+          if (cleaned.length !== XXIUser.getInvoices().length) {
+            if (cleaned.length) localStorage.setItem("xxi_invoices", JSON.stringify(cleaned));
+            else localStorage.removeItem("xxi_invoices");
+          }
+        }
+      } catch {
+        dbLoaded = false;
+        dbOrders = [];
+      }
+      renderOrders();
+    }
+
+    listEl.addEventListener("click", (e) => {
+      const resBtn = e.target.closest("[data-resume]");
+      if (resBtn) {
+        const inv = mergedOrders().find((o) => o.id === resBtn.dataset.resume);
+        if (inv) resumePayment(inv);
+        return;
+      }
+      const btn = e.target.closest("[data-inv]");
+      if (!btn) return;
+      const inv = mergedOrders().find((o) => o.id === btn.dataset.inv);
+      if (inv) openInvoice(inv);
+    });
+
+    resumeInvBtn.onclick = () => { if (activeInv) resumePayment(activeInv); };
+
+    document.getElementById("btn-close-inv").onclick = () => { invView.hidden = true; listEl.hidden = false; };
+    document.getElementById("btn-login-prompt").onclick = () => XXIUser.openAuth();
+    window.addEventListener("xxi:user", loadServerOrders);
+    renderOrders();
+    loadServerOrders();
+  </script>
+</body>
+</html>

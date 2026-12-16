@@ -1,0 +1,18 @@
+# Rahasia & konfigurasi lokal (WAJIB jangan di-commit; gunakan api/config.example.php)
+api/config.php
+.env
+
+# Arsip, log, dan alat analisis lokal
+*.zip
+*.bak
+*.log
+graphify-out/
+
+# Dokumen laporan, panduan demo internal, dan file lock Word
+*.docx
+~$*
+docs/Panduan-Demo-*
+
+# File sistem OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,170 @@
+/* Beranda: tata letak bioskop editorial gelap serasi dengan Dashboard Admin & Detail Film */
+.v2-page {
+  min-height: 100vh;
+  background: #0d0d0d;
+  color: #fff;
+  font-family: var(--font-body), sans-serif;
+}
+
+.container.v2-wrap { max-width: 1152px; }
+
+/* Hero Spotlight Film Unggulan */
+.v2-hero {
+  background: radial-gradient(ellipse 70% 60% at 75% 35%, rgba(231, 195, 1, .16), transparent 70%), #0d0d0d;
+  border-bottom: 1px solid #222;
+}
+.v2-tagline {
+  font-family: var(--font-heading);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  color: var(--gold);
+  letter-spacing: .01em;
+}
+.v2-eyebrow {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .25rem .8rem; border: 1px solid rgba(231, 195, 1, .5); border-radius: 2rem;
+  background: rgba(231, 195, 1, .1); color: #e7c301; font-size: .75rem; font-weight: 700; letter-spacing: .04em;
+}
+.v2-hero-title {
+  font-family: 'Viga', var(--font-heading), sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 400; line-height: 1.1; color: #fff;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.v2-meta { display: flex; flex-wrap: wrap; gap: .5rem; min-height: 1.85rem; align-items: center; }
+.v2-meta span {
+  padding: .2rem .65rem; border-radius: .45rem; font-size: .78rem;
+  background: #1a1a1a; border: 1px solid #2c2c2c; color: #e0e0e0;
+}
+.v2-meta .gold { background: #e7c301; border-color: #e7c301; color: #0d0d0d; font-weight: 700; }
+.v2-synopsis {
+  color: #bdbdbd; font-size: .96rem; line-height: 1.5; max-width: 54ch; min-height: 4.35rem;
+  display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+}
+.v2-btn-gold {
+  background: #e7c301; color: #0d0d0d; border: 1px solid #e7c301; font-weight: 700;
+}
+.v2-btn-gold:hover { background: #f4d52c; border-color: #f4d52c; color: #0d0d0d; }
+.v2-btn-outline {
+  background: transparent; color: #e7c301; border: 1px solid #cfa11c; font-weight: 600;
+}
+.v2-btn-outline:hover { background: rgba(231, 195, 1, .14); color: #fff; border-color: #e7c301; }
+
+.v2-poster-frame {
+  max-width: 280px; margin-inline: auto; padding: .45rem;
+  border: 1px solid #cfa11c; border-radius: 1.25rem; background: #141414;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, .65);
+}
+.v2-poster-frame img {
+  width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: .9rem; display: block;
+}
+.v2-dots { display: flex; justify-content: center; align-items: center; gap: .25rem; margin-top: .45rem; min-height: 28px; }
+.v2-dot {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 28px; height: 28px; padding: 0; border: 0; background: transparent; cursor: pointer;
+}
+.v2-dot::before {
+  content: ""; width: .55rem; height: .55rem; border-radius: 99px;
+  background: #3a3a3a; transition: width .2s, background .2s;
+}
+.v2-dot.active::before { width: 1.6rem; background: #e7c301; }
+
+/* Tombol Aksi Ringkas Berbingkai Emas (terpusat di desktop) */
+.v2-actions {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem;
+  max-width: 640px; margin-inline: auto;
+}
+.v2-bento {
+  display: flex; align-items: center; justify-content: space-between; gap: .65rem; height: 100%;
+  padding: .7rem .95rem; border: 1px solid rgba(207, 161, 28, .55); border-radius: .9rem;
+  background: #141414; color: #fff; text-decoration: none;
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.v2-bento:hover { transform: translateY(-2px); border-color: #e7c301; background: #191919; color: #fff; }
+.v2-bento-ico {
+  width: 2.2rem; height: 2.2rem; flex-shrink: 0; display: grid; place-items: center;
+  border-radius: .6rem; background: rgba(231, 195, 1, .14); color: #e7c301; font-size: 1.1rem;
+}
+@media (max-width: 575.98px) {
+  .v2-actions { gap: .5rem; }
+  .v2-bento { justify-content: center; padding: .65rem .4rem; text-align: center; }
+  .v2-bento > div { flex-direction: column; gap: .35rem !important; }
+}
+
+/* Carousel 3 Banner Promo Ringkas */
+.v2-panel {
+  border: 1px solid rgba(207, 161, 28, .65); border-radius: 1rem; background: #141414; padding: .85rem 1rem;
+}
+.v2-promo-stage { position: relative; }
+.v2-promo-track {
+  display: flex; gap: .75rem; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; min-height: 150px;
+}
+.v2-promo-track::-webkit-scrollbar { display: none; }
+.v2-promo-item {
+  flex: 0 0 100%; min-width: 0; aspect-ratio: 2 / 1; object-fit: cover;
+  border-radius: .7rem; display: block; scroll-snap-align: start; background: #1c1c1c;
+}
+@media (min-width: 768px) {
+  .v2-promo-item { flex: 0 0 calc((100% - 1.5rem) / 3); }
+}
+.v2-promo-btn {
+  position: absolute; top: 50%; transform: translateY(-50%); width: 2rem; height: 2rem;
+  display: grid; place-items: center;
+  border: 1px solid rgba(231, 195, 1, .65); border-radius: 50%; background: rgba(13, 13, 13, .82); color: #e7c301;
+}
+.v2-promo-btn.prev { left: .45rem; }
+.v2-promo-btn.next { right: .45rem; }
+
+/* Judul seksi, tab status, & pencarian */
+.v2-heading { font-family: 'Viga', var(--font-heading), sans-serif; font-size: 1.65rem; margin: 0; }
+.v2-tabs { display: inline-flex; padding: .25rem; border: 1px solid #2c2c2c; border-radius: 2rem; background: #141414; }
+.v2-tab {
+  border: 0; background: transparent; color: #aaa; padding: .35rem 1.1rem; border-radius: 2rem;
+  font-size: .85rem; font-weight: 600; cursor: pointer;
+}
+.v2-tab.active { background: #e7c301; color: #0d0d0d; }
+.v2-search { position: relative; width: 100%; max-width: 280px; }
+.v2-search .bi { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); color: #888; }
+.v2-search input {
+  padding: .45rem 1rem .45rem 2.3rem; background: #141414; border: 1px solid #333; color: #fff; font-size: .88rem;
+}
+.v2-search input:focus { background: #181818; border-color: #cfa11c; box-shadow: none; color: #fff; }
+
+/* Kartu Grid Film */
+.v2-movie {
+  display: flex; flex-direction: column; height: 100%;
+  border: 1px solid #242424; border-radius: 1rem; background: #141414; overflow: hidden;
+  transition: border-color .18s ease, transform .18s ease;
+}
+.v2-movie:hover { border-color: #cfa11c; transform: translateY(-3px); }
+.v2-movie-poster { position: relative; aspect-ratio: 2 / 3; background: #1c1c1c; overflow: hidden; display: block; }
+.v2-movie-poster img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.v2-movie-badge {
+  position: absolute; top: .6rem; left: .6rem; padding: .15rem .55rem; border-radius: .4rem;
+  background: rgba(13, 13, 13, .85); border: 1px solid rgba(231, 195, 1, .6);
+  color: #e7c301; font-size: .7rem; font-weight: 700;
+}
+.v2-movie-rating {
+  position: absolute; top: .6rem; right: .6rem; display: inline-flex; align-items: center; gap: .25rem;
+  padding: .15rem .45rem; border-radius: .4rem; background: rgba(13, 13, 13, .85);
+  border: 1px solid rgba(231, 195, 1, .6); color: #e7c301; font-size: .72rem; font-weight: 700;
+}
+.v2-movie-body { display: flex; flex-direction: column; flex: 1; padding: .9rem; gap: .35rem; }
+.v2-movie-title {
+  font-size: .95rem; font-weight: 700; color: #fff; margin: 0;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+
+/* Navigasi bawah khusus tampilan mobile */
+.bottom-nav {
+  position: fixed; inset: auto 0 0 0; z-index: 1030; display: flex;
+  background: #141414; border-top: 1px solid #2a2a2a;
+}
+.bottom-nav a {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: .15rem;
+  padding: .5rem 0; color: #979797; font-size: .7rem; text-decoration: none;
+}
+.bottom-nav a .bi { font-size: 1.3rem; }
+.bottom-nav a.active { color: var(--gold); }
+@media (max-width: 767.98px) {
+  .v2-page { padding-bottom: 4.5rem; }
+}

@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil &amp; Keamanan Akun – NontonXXI</title>
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/bootstrap-icons.min.css?v=2" rel="stylesheet">
+  <link href="/css/style.css?v=7" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    .prof-card { border: 1px solid rgba(207, 161, 28, .45); border-radius: 1rem; background: #141414; padding: 1.5rem; }
+    .prof-danger { border: 1px solid rgba(220, 53, 69, .55); border-radius: 1rem; background: #171112; padding: 1.5rem; }
+    .prof-avatar { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: rgba(207, 161, 28, .15); color: var(--gold); font-size: 1.75rem; flex-shrink: 0; }
+  </style>
+</head>
+<body>
+  <nav class="top-nav">
+    <div class="container py-2 d-flex justify-content-between align-items-center gap-2" style="max-width: 760px">
+      <a class="logo-nonton" href="/home.html"><span class="script">Nonton</span>XXI</a>
+      <div class="nav-user"></div>
+    </div>
+  </nav>
+
+  <main class="container py-4 pb-5" style="max-width: 760px">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h1 class="h4 mb-0" style="font-family:var(--font-heading)">Profil &amp; Keamanan Akun</h1>
+      <a href="/home.html" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="bi bi-arrow-left me-1"></i>Beranda</a>
+    </div>
+
+    <div id="prof-guest" class="prof-card text-center py-5 d-none">
+      <i class="bi bi-person-lock fs-1 text-warning d-block mb-2"></i>
+      <h2 class="h5 mb-2">Kamu belum masuk</h2>
+      <p class="small text-body-secondary mb-3">Masuk untuk mengelola profil, keamanan password, dan akun NontonXXI kamu.</p>
+      <button type="button" id="btn-guest-login" class="btn btn-warning rounded-pill px-4 fw-semibold">Masuk / Daftar</button>
+    </div>
+
+    <div id="prof-body" class="d-grid gap-4 d-none">
+      <!-- Ringkasan Profil + Logout -->
+      <section class="prof-card d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <div class="prof-avatar"><i class="bi bi-person-fill"></i></div>
+          <div>
+            <h2 id="p-name" class="h5 mb-0 text-white"></h2>
+            <div id="p-email" class="small text-body-secondary"></div>
+            <div id="p-badges" class="d-flex flex-wrap gap-1 mt-1"></div>
+          </div>
+        </div>
+        <div class="d-flex gap-2">
+          <a href="/orders.html" class="btn btn-outline-warning btn-sm rounded-pill px-3">Pesanan Saya</a>
+          <button type="button" id="btn-logout" class="btn btn-outline-light btn-sm rounded-pill px-3"><i class="bi bi-box-arrow-right me-1"></i>Keluar</button>
+        </div>
+      </section>
+
+      <!-- Ubah Nama Profil (otomatis memperbarui nama pada ulasan lama) -->
+      <section class="prof-card">
+        <h2 class="h5 mb-1" style="font-family:var(--font-heading)"><i class="bi bi-person-badge text-warning me-2"></i>Ubah Nama Profil</h2>
+        <p class="small text-body-secondary mb-3">Nama baru akan otomatis memperbarui tampilan profil dan semua ulasan film yang pernah kamu tulis.</p>
+        <div id="name-msg" class="small mb-2"></div>
+        <form id="name-form" class="d-flex flex-wrap gap-2 align-items-end">
+          <div class="flex-grow-1" style="min-width:220px">
+            <label class="form-label small" for="name-input">Nama Lengkap / Username</label>
+            <input id="name-input" type="text" class="form-control bg-dark text-white border-secondary" minlength="2" maxlength="80" placeholder="Masukkan nama baru" autocomplete="name" required>
+          </div>
+          <button type="submit" class="btn btn-warning rounded-pill px-4 fw-semibold">Simpan Nama</button>
+        </form>
+      </section>
+
+      <!-- Keamanan Akun: Ganti / Buat Password -->
+      <section class="prof-card">
+        <h2 id="pw-title" class="h5 mb-1" style="font-family:var(--font-heading)"><i class="bi bi-shield-lock text-warning me-2"></i>Ganti Password</h2>
+        <p id="pw-desc" class="small text-body-secondary mb-3">Masukkan password saat ini untuk verifikasi sebelum mengganti password baru.</p>
+        <div id="pw-msg" class="small mb-2"></div>
+        <form id="pw-form" class="d-grid gap-3">
+          <div id="pw-cur-wrap">
+            <label class="form-label small" for="pw-cur">Password Saat Ini</label>
+            <input id="pw-cur" type="password" class="form-control bg-dark text-white border-secondary" autocomplete="current-password">
+          </div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label small" for="pw-new">Password Baru</label>
+              <input id="pw-new" type="password" class="form-control bg-dark text-white border-secondary" minlength="6" placeholder="Minimal 6 karakter" autocomplete="new-password" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label small" for="pw-cfm">Konfirmasi Password Baru</label>
+              <input id="pw-cfm" type="password" class="form-control bg-dark text-white border-secondary" minlength="6" placeholder="Ketik ulang password baru" autocomplete="new-password" required>
+            </div>
+          </div>
+          <div class="text-end">
+            <button type="submit" class="btn btn-warning rounded-pill px-4 fw-semibold">Simpan Password</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- Zona Berbahaya: Hapus Akun -->
+      <section class="prof-danger">
+        <h2 class="h5 text-danger mb-1" style="font-family:var(--font-heading)"><i class="bi bi-exclamation-triangle-fill me-2"></i>Hapus Akun</h2>
+        <p class="small text-body-secondary mb-3">Tindakan ini permanen. Data akun kamu akan dihapus dari sistem dan tidak dapat dikembalikan.</p>
+        <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#del-modal">Hapus Akun Permanen</button>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal Konfirmasi Hapus Akun -->
+  <div class="modal fade" id="del-modal" tabindex="-1" aria-labelledby="del-title" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form id="del-form" class="modal-content" style="background:#141414;border:1px solid #dc3545;border-radius:1rem">
+        <div class="modal-header border-secondary-subtle">
+          <h3 id="del-title" class="modal-title fs-5 text-danger"><i class="bi bi-trash3-fill me-2"></i>Konfirmasi Hapus Akun</h3>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body d-grid gap-3">
+          <p class="small text-body-secondary mb-0">Untuk keamanan, verifikasi identitasmu dan ketik <strong class="text-white">HAPUS</strong> di bawah ini.</p>
+          <div id="del-pass-wrap">
+            <label class="form-label small" for="del-pass">Password Saat Ini</label>
+            <input id="del-pass" type="password" class="form-control bg-dark text-white border-secondary" placeholder="Masukkan password akun">
+          </div>
+          <div id="del-email-wrap" class="d-none">
+            <label class="form-label small" for="del-email">Ketik Ulang Email Akun</label>
+            <input id="del-email" type="email" class="form-control bg-dark text-white border-secondary" placeholder="email@kamu.com">
+          </div>
+          <div>
+            <label class="form-label small" for="del-confirm">Ketik <strong class="text-danger">HAPUS</strong></label>
+            <input id="del-confirm" type="text" class="form-control bg-dark text-white border-secondary" placeholder="HAPUS" required>
+          </div>
+          <div id="del-msg" class="small text-danger"></div>
+        </div>
+        <div class="modal-footer border-secondary-subtle">
+          <button type="button" class="btn btn-outline-light btn-sm rounded-pill px-3" data-bs-dismiss="modal">Batal</button>
+          <button type="submit" class="btn btn-danger btn-sm rounded-pill px-4 fw-semibold">Ya, Hapus Akun</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="/js/user.js?v=6"></script>
+  <script>
+    (() => {
+      let state = { user: null, has_password: false, has_google: false, csrf: "" };
+      const guestEl = document.getElementById("prof-guest");
+      const bodyEl  = document.getElementById("prof-body");
+
+      async function loadProfile() {
+        const res = await fetch("/api/auth.php", { cache: "no-store" });
+        state = await res.json().catch(() => state);
+        const u = state.user;
+        guestEl.classList.toggle("d-none", !!u);
+        bodyEl.classList.toggle("d-none", !u);
+        if (!u) return;
+
+        document.getElementById("p-name").textContent = u.name;
+        document.getElementById("p-email").textContent = u.email;
+        document.getElementById("name-input").value = u.name;
+        document.getElementById("p-badges").innerHTML =
+          `<span class="badge rounded-pill text-bg-success">Email Terverifikasi</span>` +
+          (state.has_google ? `<span class="badge rounded-pill text-bg-secondary"><i class="bi bi-google me-1"></i>Terhubung Google</span>` : "");
+
+        document.getElementById("pw-cur-wrap").classList.toggle("d-none", !state.has_password);
+        document.getElementById("pw-cur").required = !!state.has_password;
+        document.getElementById("pw-title").innerHTML = `<i class="bi bi-shield-lock text-warning me-2"></i>${state.has_password ? "Ganti Password" : "Buat Password Akun"}`;
+        document.getElementById("pw-desc").textContent = state.has_password
+          ? "Masukkan password saat ini untuk verifikasi sebelum mengganti password baru."
+          : "Akunmu masuk lewat Google. Kamu bisa membuat password agar juga bisa masuk pakai email & password.";
+
+        document.getElementById("del-pass-wrap").classList.toggle("d-none", !state.has_password);
+        document.getElementById("del-pass").required = !!state.has_password;
+        document.getElementById("del-email-wrap").classList.toggle("d-none", !!state.has_password);
+        document.getElementById("del-email").required = !state.has_password;
+      }
+
+      document.getElementById("btn-guest-login").onclick = () => XXIUser.openAuth();
+      document.getElementById("btn-logout").onclick = async () => {
+        await fetch("/api/auth.php", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "logout", csrf: state.csrf }) }).catch(() => {});
+        (XXIUser.clearAccountData || (() => XXIUser.set(null)))();
+        location.href = "/home.html";
+      };
+
+      document.getElementById("name-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("name-msg");
+        const input = document.getElementById("name-input");
+        const nextName = input.value.trim().replace(/\s+/g, " ");
+        msg.textContent = "";
+        if (nextName.length < 2) {
+          msg.className = "small mb-2 text-danger";
+          msg.textContent = "Nama minimal 2 karakter.";
+          return;
+        }
+        if (state.user && nextName === state.user.name) {
+          msg.className = "small mb-2 text-body-secondary";
+          msg.textContent = "Nama tidak berubah.";
+          return;
+        }
+        const btn = e.target.querySelector("button[type=submit]");
+        btn.disabled = true;
+        const res = await fetch("/api/auth.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "update_name", csrf: state.csrf, name: nextName }),
+        });
+        const data = await res.json().catch(() => ({}));
+        btn.disabled = false;
+        if (!res.ok) {
+          msg.className = "small mb-2 text-danger";
+          msg.textContent = data.error || "Gagal mengganti nama.";
+          return;
+        }
+        if (data.user) {
+          state.user = data.user;
+          XXIUser.set(data.user);
+          document.getElementById("p-name").textContent = data.user.name;
+          input.value = data.user.name;
+          if (typeof XXIUser.renderNav === "function") XXIUser.renderNav();
+          else document.querySelectorAll('.nav-user a[href="/profil.html"] span').forEach((el) => { el.textContent = data.user.name.split(/\s+/)[0]; });
+        }
+        const revN = Number(data.reviews_updated || 0);
+        msg.className = "small mb-2 text-success";
+        msg.textContent = revN > 0
+          ? `Nama berhasil diperbarui (${revN} ulasan lamamu ikut diperbarui).`
+          : "Nama profil berhasil diperbarui.";
+      };
+
+      document.getElementById("pw-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("pw-msg");
+        const cur = document.getElementById("pw-cur").value;
+        const nw  = document.getElementById("pw-new").value;
+        const cfm = document.getElementById("pw-cfm").value;
+        msg.textContent = "";
+        if (nw !== cfm) { msg.className = "small mb-2 text-danger"; msg.textContent = "Konfirmasi password baru tidak cocok."; return; }
+        const btn = e.target.querySelector("button[type=submit]");
+        btn.disabled = true;
+        const res = await fetch("/api/auth.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ action: "change_password", csrf: state.csrf, current_password: cur, new_password: nw, confirm_password: cfm }),
+        });
+        const data = await res.json().catch(() => ({}));
+        btn.disabled = false;
+        if (!res.ok) { msg.className = "small mb-2 text-danger"; msg.textContent = data.error || "Gagal mengganti password."; return; }
+        e.target.reset();
+        msg.className = "small mb-2 text-success";
+        msg.textContent = "Password berhasil diperbarui.";
+        loadProfile();
+      };
+
+      document.getElementById("del-form").onsubmit = async (e) => {
+        e.preventDefault();
+        const msg = document.getElementById("del-msg");
+        const btn = e.target.querySelector("button[type=submit]");
+        msg.textContent = "";
+        btn.disabled = true;
+        const res = await fetch("/api/auth.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            action: "delete_account",
+            csrf: state.csrf,
+            password: document.getElementById("del-pass").value,
+            confirm_email: document.getElementById("del-email").value.trim(),
+            confirm_text: document.getElementById("del-confirm").value.trim(),
+          }),
+        });
+        const data = await res.json().catch(() => ({}));
+        btn.disabled = false;
+        if (!res.ok) { msg.textContent = data.error || "Gagal menghapus akun."; return; }
+        (XXIUser.clearAccountData || (() => XXIUser.set(null)))();
+        location.href = "/home.html";
+      };
+
+      window.addEventListener("xxi:user", loadProfile);
+      loadProfile();
+    })();
+  </script>
+</body>
+</html>

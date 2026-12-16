@@ -1,0 +1,40 @@
+/* Halaman pembayaran: tata letak gelap dengan poster di kiri, ringkasan & metode bayar di kanan */
+.back-link { color: #fff; font-weight: 600; text-decoration: none; font-size: .95rem; }
+.back-link:hover { color: var(--gold); }
+
+.pay-timer-pill { display: inline-flex; align-items: center; gap: .6rem; padding: .3rem .85rem; border-radius: 2rem;
+  background: rgba(207, 161, 28, .12); border: 1px solid rgba(207, 161, 28, .4); font-size: .8rem; color: #dadada; }
+.pay-timer-pill time { color: var(--gold); font-weight: 700; }
+.pay-timer-pill.expired { background: rgba(220, 53, 69, .15); border-color: rgba(220, 53, 69, .5); }
+.pay-timer-pill.expired time { color: #ff6b7a; }
+
+.order-poster { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 1rem; border: 1px solid #262626; }
+.pay-heading { font-family: var(--font-body); font-size: 1.75rem; font-weight: 700; color: #fff; margin: 0 0 .35rem; }
+.pay-dash { border: 0; border-top: 1px dashed rgba(255, 255, 255, .35); opacity: 1; margin: 1.15rem 0; }
+
+.pay-rows { margin: 0; display: grid; gap: .55rem; font-size: .92rem; }
+.pay-rows > div { display: flex; justify-content: space-between; gap: 1rem; }
+.pay-rows dt { font-weight: 400; color: #a9aab0; }
+.pay-rows dd { margin: 0; color: #fff; text-align: right; }
+
+.pay-items { margin: .65rem 0 0; display: grid; gap: .45rem; font-size: .9rem; }
+.pay-items .note { font-size: .78rem; color: #979797; }
+
+.pay-methods { display: flex; flex-wrap: wrap; gap: .85rem; }
+.pay-tile { position: relative; display: grid; place-items: center; width: 124px; height: 50px; padding: 8px 12px; border-radius: .45rem;
+  cursor: pointer; border: 2px solid transparent; transition: border-color .15s, transform .15s; user-select: none; overflow: hidden; }
+.pay-tile input { position: absolute; opacity: 0; pointer-events: none; }
+.pay-tile img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; pointer-events: none; }
+.pay-tile:hover { transform: translateY(-1px); }
+.pay-tile:has(input:checked) { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(207, 161, 28, .35); }
+.pay-tile.qris { background: #fff; }
+.pay-tile.bca { background: #fff; }
+.pay-tile.mandiri { background: #0d3b70; }
+
+.pay-submit { background: var(--gold); color: var(--ink); font-weight: 700; border: 0; padding: .55rem 1.75rem; }
+.pay-submit:hover { background: #e0b328; color: var(--ink); }
+.pay-submit:disabled { background: #5a4a18; color: #b5b5b5; opacity: .7; }
+
+@media (max-width: 767.98px) {
+  .order-poster { max-width: 210px; margin-inline: auto; display: block; }
+}

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XXI Foodies – Pilih Lokasi Café – NontonXXI</title>
+  <meta name="description" content="Pesan popcorn, combo, dan minuman XXI Foodies untuk self pick-up di bioskop NontonXXI terdekat.">
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/bootstrap-icons.min.css?v=2" rel="stylesheet">
+  <link href="/css/style.css?v=7" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    .fd-page { min-height: 100vh; background: #0d0d0d; color: #fff; font-family: var(--font-body), sans-serif; }
+    .fd-wrap { max-width: 1152px; }
+    .fd-banner {
+      border: 1px solid rgba(207, 161, 28, .6); border-radius: 1.15rem; padding: 1.25rem 1.45rem;
+      background: linear-gradient(135deg, rgba(207, 161, 28, .2), #141414 58%);
+    }
+    .fd-eyebrow {
+      display: inline-flex; align-items: center; gap: .4rem; padding: .2rem .7rem; border-radius: 2rem;
+      border: 1px solid rgba(231, 195, 1, .5); background: rgba(231, 195, 1, .12);
+      color: #e7c301; font-size: .72rem; font-weight: 700; letter-spacing: .04em;
+    }
+    .fd-title { font-family: 'Viga', var(--font-heading), sans-serif; font-size: clamp(1.7rem, 3.2vw, 2.35rem); font-weight: 400; line-height: 1.1; }
+    .fd-thumb { width: 5.5rem; height: 5.5rem; object-fit: cover; border-radius: .9rem; border: 1px solid #cfa11c; flex-shrink: 0; }
+    .fd-tab {
+      padding: .4rem 1.05rem; border: 1px solid #3a3a3a; border-radius: 2rem; background: #141414;
+      color: #ddd; font-size: .84rem; font-weight: 600; cursor: pointer; transition: all .15s ease;
+    }
+    .fd-tab:hover { border-color: #e7c301; color: #e7c301; }
+    .fd-tab.active { background: #e7c301; border-color: #e7c301; color: #0d0d0d; }
+    .fd-search { position: relative; min-width: 220px; }
+    .fd-search .bi { position: absolute; left: .85rem; top: 50%; transform: translateY(-50%); color: #888; }
+    .fd-search input { padding-left: 2.3rem; background: #141414; border-color: #3a3a3a; color: #fff; }
+    .fd-search input:focus { background: #181818; border-color: #cfa11c; box-shadow: none; color: #fff; }
+    .fd-card {
+      display: flex; flex-direction: column; height: 100%; padding: 1.2rem 1.25rem;
+      border: 1px solid #262626; border-radius: 1rem; background: #141414;
+      transition: border-color .18s ease, transform .18s ease;
+    }
+    .fd-card:hover { border-color: #cfa11c; transform: translateY(-2px); }
+    .fd-ico {
+      width: 2.75rem; height: 2.75rem; flex-shrink: 0; display: grid; place-items: center;
+      border-radius: .75rem; background: rgba(231, 195, 1, .14); color: #e7c301; font-size: 1.25rem;
+    }
+    .fd-btn-gold { background: #e7c301; border: 1px solid #e7c301; color: #0d0d0d; font-weight: 700; }
+    .fd-btn-gold:hover { background: #f4d52c; border-color: #f4d52c; color: #0d0d0d; }
+    .floating-cart {
+      position: fixed; right: 1.25rem; bottom: 1.25rem; z-index: 1030; display: inline-flex; align-items: center; gap: .75rem;
+      padding: .75rem 1.25rem; border-radius: 2rem; background: #e7c301; color: #0d0d0d; font-size: .85rem; text-decoration: none;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .55); font-weight: 600;
+    }
+    .floating-cart:hover { background: #f4d52c; color: #0d0d0d; }
+  </style>
+</head>
+<body class="fd-page">
+  <nav class="top-nav">
+    <div class="container fd-wrap py-2 d-flex justify-content-between align-items-center gap-2">
+      <div class="d-flex align-items-center gap-3">
+        <a class="logo-nonton" href="/home.html"><span class="script">Nonton</span>XXI</a>
+        <div class="nav-loc"></div>
+      </div>
+      <div class="nav-user"></div>
+    </div>
+  </nav>
+
+  <main class="container fd-wrap py-4 pb-5">
+    <nav aria-label="breadcrumb" class="mb-3">
+      <ol class="breadcrumb small mb-0">
+        <li class="breadcrumb-item"><a href="/home.html">Beranda</a></li>
+        <li class="breadcrumb-item active" aria-current="page">XXI Foodies</li>
+      </ol>
+    </nav>
+
+    <section class="fd-banner mb-4">
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div class="d-flex align-items-center gap-3">
+          <img src="/img/makan.jpg" alt="XXI Foodies" class="fd-thumb d-none d-sm-block">
+          <div>
+            <span class="fd-eyebrow mb-2"><i class="bi bi-bag-check-fill"></i>SELF PICK UP · TANPA ANTRE</span>
+            <h1 class="fd-title mb-1">XXI Foodies &amp; Café</h1>
+            <p class="small text-body-secondary mb-0">Pilih lokasi bioskop, pesan popcorn &amp; combo favoritmu, lalu ambil langsung di counter.</p>
+          </div>
+        </div>
+        <span id="cafe-count" class="badge rounded-pill text-bg-dark border border-warning text-warning px-3 py-2">Memuat...</span>
+      </div>
+    </section>
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+      <div id="city-list" class="d-flex flex-wrap gap-2" role="group" aria-label="Pilih kota"></div>
+      <div class="fd-search flex-grow-1 flex-md-grow-0">
+        <i class="bi bi-search"></i>
+        <input id="cafe-q" type="search" class="form-control form-control-sm rounded-pill" placeholder="Cari lokasi XXI Café..." aria-label="Cari lokasi XXI Café">
+      </div>
+    </div>
+
+    <!-- Daftar kota dan cafe dimuat dari api/locations.php (dikelola di admin/) -->
+    <div id="cafe-list" class="row row-cols-1 row-cols-md-2 g-3 g-md-4"></div>
+  </main>
+
+  <script src="/js/user.js?v=6"></script>
+  <script src="/js/mfood.js?v=7"></script>
+</body>
+</html>

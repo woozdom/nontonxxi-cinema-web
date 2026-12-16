@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Konfirmasi Pembayaran – NontonXXI</title>
+  <link href="/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/bootstrap-icons.min.css?v=2" rel="stylesheet">
+  <link href="css/style.css?v=7" rel="stylesheet">
+  <link href="css/payment.css?v=8" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+  <nav class="top-nav no-print">
+    <div class="container py-2 d-flex justify-content-between align-items-center gap-2" style="max-width: 980px">
+      <a class="logo-nonton" href="/home.html"><span class="script">Nonton</span>XXI</a>
+      <div class="nav-user"></div>
+    </div>
+  </nav>
+
+  <main id="app" class="container py-4 pb-5" style="max-width: 980px" hidden>
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+      <a id="btn-back" href="/mfood.html" class="back-link"><i class="bi bi-arrow-left me-2"></i>Kembali ke Menu Cafe</a>
+      <div id="timer" class="pay-timer-pill">
+        <span id="timer-title">Selesaikan dalam</span>
+        <time id="timer-clock">10:00</time>
+      </div>
+    </div>
+
+    <div id="expired-msg" class="alert alert-danger" hidden>Waktu pembayaran habis. Silakan <a href="/mfood.html" class="alert-link">buat pesanan baru</a>.</div>
+
+    <div class="row g-4 g-lg-5 align-items-start">
+      <div class="col-md-4">
+        <img id="order-img" class="order-poster" src="/img/combo.jpg" alt="Pesanan makanan"
+             onerror="this.onerror=null;this.src='/img/combo.jpg'">
+      </div>
+
+      <div class="col-md-8">
+        <h1 class="pay-heading">Konfirmasi Pembayaran</h1>
+        <p class="small text-body-secondary mb-3">Silakan periksa kembali dan pastikan data di bawah ini sudah benar.</p>
+        <hr class="pay-dash">
+
+        <dl class="pay-rows">
+          <div><dt>Kode Pesanan</dt><dd id="order-id"></dd></div>
+          <div><dt>Lokasi Cafe</dt><dd id="cinema"></dd></div>
+          <div><dt>Waktu Pengambilan</dt><dd id="pickup-at"></dd></div>
+          <div><dt>Metode Ambil</dt><dd>Self Pick Up</dd></div>
+        </dl>
+        <ul id="items" class="pay-items list-unstyled"></ul>
+
+        <hr class="pay-dash">
+
+        <div class="mb-3">
+          <label class="small text-body-secondary d-block mb-1" for="promo-input">Kode Promo / Voucher (opsional)</label>
+          <div class="input-group input-group-sm" style="max-width:340px">
+            <input id="promo-input" type="text" class="form-control bg-dark text-white border-secondary text-uppercase" maxlength="30" placeholder="Contoh: NONTON10">
+            <button id="promo-apply" type="button" class="btn btn-outline-warning px-3">Pakai</button>
+          </div>
+          <div id="promo-msg" class="small mt-1"></div>
+        </div>
+
+        <dl class="pay-rows">
+          <div><dt>Harga</dt><dd id="subtotal"></dd></div>
+          <div id="discount-row" class="d-none text-success"><dt class="text-success" id="discount-label">Diskon</dt><dd id="discount-amt"></dd></div>
+          <div><dt>Admin Aplikasi</dt><dd id="admin-fee">-</dd></div>
+        </dl>
+
+        <div class="mt-4">
+          <div class="small text-body-secondary mb-2">Pilih Metode Pembayaran</div>
+          <div id="methods" class="pay-methods" role="radiogroup" aria-label="Pilih metode pembayaran"></div>
+        </div>
+
+        <hr class="pay-dash">
+
+        <div class="d-flex justify-content-between align-items-baseline mb-4">
+          <span class="text-body-secondary">Total Harga</span>
+          <strong id="grand-total" class="fs-3 text-white"></strong>
+        </div>
+
+        <div class="text-end">
+          <button id="btn-pay" class="btn pay-submit rounded-pill px-4" disabled>Konfirmasi Pembayaran</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="/js/user.js?v=7"></script>
+  <script src="js/payment.js?v=8"></script>
+</body>
+</html>

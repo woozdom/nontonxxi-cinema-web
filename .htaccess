@@ -1,0 +1,60 @@
+Options -Indexes
+DirectoryIndex home.php home.html index.php
+
+RewriteEngine On
+
+# Paksa HTTPS di domain produksi (tetap izinkan HTTP di localhost)
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1) [NC]
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Blokir akses web langsung ke konfigurasi, router lokal, skema DB, dan unit test CLI
+RewriteRule ^(api/config(\.example)?\.php|router\.php|run\.bat|db/|tests/) - [F,L,NC]
+
+# Layani beranda SSR home.php untuk link /home.html lama
+RewriteRule ^home\.html$ home.php [L]
+
+# Rute bersih halaman menu cafe: /foodies/1 -> foodies/cafe.html
+RewriteRule ^foodies/([0-9]+)/?$ foodies/cafe.html [L]
+
+# Sembunyikan ekstensi .php dan .html di URL
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^(.*)$ $1.php [NC,L]
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.html -f
+RewriteRule ^(.*)$ $1.html [NC,L]
+
+# Caching browser & kompresi gzip untuk aset statis
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType text/css "access plus 1 month"
+  ExpiresByType text/javascript "access plus 1 month"
+  ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# Blokir akses langsung ke file sensitif/cadangan
+<FilesMatch "\.(sql|zip|bak|log|env|ini)$">
+  Require all denied
+</FilesMatch>
+
+# Header keamanan dasar
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set X-Frame-Options "SAMEORIGIN"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "camera=(self), microphone=(), geolocation=()"
+</IfModule>
+
+ErrorDocument 404 /404.html
+ErrorDocument 403 /403.html
