@@ -3,14 +3,6 @@
 Proyek tugas mata kuliah **Pemrograman Berbasis Platform** — **Kelompok 2 TIB25**.  
 **Live Demo:** [https://nontonxxi.my.id](https://nontonxxi.my.id)
 
-### Anggota Kelompok 2 TIB25
-| No | Nama Lengkap | NIM |
-| :-: | :--- | :--- |
-| 1 | Rafael Ivander Vania Hermawan | 25051204114 |
-| 2 | Muhammad Fatah Mushily | 25051204018 |
-| 3 | Dandi Dwi Rachman | 25051204102 |
-| 4 | Muhammad Bintang Firdauz | 25051204100 |
-
 ## Deskripsi Singkat
 **NontonXXI** adalah aplikasi web bioskop berbasis **PHP Native 8+, MySQL/MariaDB, Bootstrap 5, dan Vanilla JavaScript** yang mengintegrasikan pemesanan tiket film (pemilihan jadwal studio & peta kursi real-time), pemesanan makanan/minuman **XXI Foodies** (*self pick-up*), pembayaran online **Midtrans Snap + Webhook**, e-ticket QR dengan check-in kamera petugas, sistem ulasan penonton terverifikasi, serta dashboard manajemen admin modular.
 
