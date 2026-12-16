@@ -63,7 +63,7 @@ Proyek tugas mata kuliah **Pemrograman Berbasis Platform** — **Kelompok 2 TIB2
    ```
 2. **Buat database & import skema**
    - Nyalakan **MySQL** di XAMPP Control Panel.
-   - Buka phpMyAdmin (`http://localhost/phpmyadmin`), buat database bernama `surabaya_xxi`, lalu import file `db/schema.sql`.
+   - Buka phpMyAdmin (`http://localhost/phpmyadmin`), buat database bernama `nonton_xxi`, lalu import file `db/schema.sql`.
 3. **Siapkan file konfigurasi**
    - Salin `api/config.example.php` menjadi `api/config.php`.
    - Sesuaikan kredensial `db`, `admin_password`, serta (opsional) kunci `midtrans`, `google`, dan `smtp` di `api/config.php`.
