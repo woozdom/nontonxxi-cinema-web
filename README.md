@@ -71,9 +71,6 @@ Proyek tugas mata kuliah **Pemrograman Berbasis Platform** — **Kelompok 2 TIB2
 4. **Jalankan server lokal**
    - **Cara cepat (Windows/XAMPP):** klik dua kali `run.bat` (atau jalankan `php -S localhost:8080 router.php`), lalu buka [http://localhost:8080](http://localhost:8080).
    - **Cara Apache (`htdocs`):** letakkan folder proyek di `C:\xampp\htdocs\nontonxxi-cinema-web` (pastikan `mod_rewrite` aktif untuk `.htaccess`).
-5. **Jalankan unit test (opsional)**
-   ```bash
-   php tests/smoke.php
    ```
 
 ---
