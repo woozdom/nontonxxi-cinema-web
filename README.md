@@ -74,13 +74,12 @@ Proyek tugas mata kuliah **Pemrograman Berbasis Platform** — **Kelompok 2 TIB2
 ---
 
 ## Screenshot Tampilan Website
-> Letakkan file gambar screenshot di folder `docs/screenshots/` dengan nama di bawah ini agar langsung tampil otomatis di GitHub:
 
 | Halaman | Preview |
 | :--- | :--- |
-| **Beranda (Desktop & Mobile)** | `<img width="621" height="874" alt="image" src="https://github.com/user-attachments/assets/d8e61485-3681-45b6-ac74-3f80589eec73" />` |
-| **Detail Film & Ulasan Terverifikasi** | `<img width="782" height="915" alt="image" src="https://github.com/user-attachments/assets/bca034dd-e14d-4dd1-a2a1-b30787b0fa5a" />` |
-| **Pilih Jadwal & Kursi Studio** | `<img width="989" height="871" alt="image" src="https://github.com/user-attachments/assets/0619d92c-8882-4bf5-aed4-618828fdfeec" />` |
-| **XXI Foodies & Keranjang** | `<img width="1066" height="921" alt="image" src="https://github.com/user-attachments/assets/346e2de7-e197-42f5-afe4-ef9c7fdc47ae" />` |
-| **Pembayaran Midtrans & E-Ticket QR** | `<img width="991" height="917" alt="image" src="https://github.com/user-attachments/assets/583ff480-00b3-4d4a-9d38-4b258f8afbc9" />) <img width="660" height="812" alt="image" src="https://github.com/user-attachments/assets/2f792863-808c-48ff-b740-2d3866166ad6" />` |
-| **Dashboard Admin & Scan QR Check-In** | `<img width="522" height="249" alt="Picture1" src="https://github.com/user-attachments/assets/47baabdc-c9bf-423e-a156-f028327fcb89" /> <img width="1919" height="910" alt="image" src="https://github.com/user-attachments/assets/2b7be2cf-40b3-40bb-a2fc-7fd4bd8643d0" />` |
+| **Beranda (Desktop & Mobile)** | <img width="621" height="874" alt="image" src="https://github.com/user-attachments/assets/d8e61485-3681-45b6-ac74-3f80589eec73" /> |
+| **Detail Film & Ulasan Terverifikasi** | `<img width="782" height="915" alt="image" src="https://github.com/user-attachments/assets/bca034dd-e14d-4dd1-a2a1-b30787b0fa5a" /> |
+| **Pilih Jadwal & Kursi Studio** | <img width="989" height="871" alt="image" src="https://github.com/user-attachments/assets/0619d92c-8882-4bf5-aed4-618828fdfeec" /> |
+| **XXI Foodies & Keranjang** | <img width="1066" height="921" alt="image" src="https://github.com/user-attachments/assets/346e2de7-e197-42f5-afe4-ef9c7fdc47ae" /> |
+| **Pembayaran Midtrans & E-Ticket QR** | <img width="991" height="917" alt="image" src="https://github.com/user-attachments/assets/583ff480-00b3-4d4a-9d38-4b258f8afbc9" />) <img width="660" height="812" alt="image" src="https://github.com/user-attachments/assets/2f792863-808c-48ff-b740-2d3866166ad6" /> |
+| **Dashboard Admin & Scan QR Check-In** | <img width="522" height="249" alt="Picture1" src="https://github.com/user-attachments/assets/47baabdc-c9bf-423e-a156-f028327fcb89" /> <img width="1919" height="910" alt="image" src="https://github.com/user-attachments/assets/2b7be2cf-40b3-40bb-a2fc-7fd4bd8643d0" /> |
